@@ -52,8 +52,9 @@ using namespace facebook::react;
   return concreteComponentDescriptorProvider<InlineInAppViewComponentDescriptor>();
 }
 
-- (instancetype)init {
-  if (self = [super init]) {
+- (instancetype)initWithFrame:(CGRect)frame {
+  if (self = [super initWithFrame:frame]) {
+    _props = InlineInAppViewShadowNode::defaultSharedProps();
     _view = [[EMSInlineInAppView alloc] init];
     
     __weak InlineInAppView *weakSelf = self;

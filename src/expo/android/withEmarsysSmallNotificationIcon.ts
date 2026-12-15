@@ -4,7 +4,6 @@ import { setMetaData } from './withEmarsysAndroidHelpers';
 
 export const withEmarsysSmallNotificationIcon: ConfigPlugin<EMSOptions> = (config, options) => {
   if (!options.androidSmallNotificationIconPath) {
-    console.warn('androidSmallNotificationIconPath not available. Skipping configuration.');
     return config;
   }
 
@@ -19,7 +18,6 @@ export const withEmarsysSmallNotificationIcon: ConfigPlugin<EMSOptions> = (confi
       const dest = path.join(projectRoot, 'android', 'app', 'src', 'main', 'res', 'drawable', notificationIconFile);
 
       if (!fs.existsSync(source)) {
-        console.warn(`File ${source} does not exist. Skipping file copy.`);
         return config;
       }
 
@@ -38,7 +36,6 @@ export const withEmarsysSmallNotificationIcon: ConfigPlugin<EMSOptions> = (confi
     const dest = path.join(projectRoot, 'android', 'app', 'src', 'main', 'res', 'drawable', notificationIconFile);
 
     if (!fs.existsSync(dest)) {
-      console.warn(`File ${dest} does not exist. Skipping AndroidManifest update.`);
       return config;
     }
 
