@@ -1,3 +1,9 @@
+# 2.0.0
+
+## What's new
+
+- Update Emarsys SDK (Android 3.12.+)
+
 # 2.0.0-beta.3
 
 ## What's new
