@@ -17,13 +17,13 @@ buildscript {
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion "34.0.0"
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 34
-        versionCode 26
-        versionName "1.26"
+        targetSdkVersion 36
+        versionCode 27
+        versionName "1.27"
     }
     lintOptions {
         abortOnError false
@@ -32,7 +32,6 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
-        coreLibraryDesugaringEnabled true
     }
 }
 
@@ -47,6 +46,5 @@ repositories {
 
 dependencies {
     implementation "com.facebook.react:react-native:+"
-    implementation "com.emarsys:emarsys-sdk:3.11.+"
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.2'
+    implementation "com.emarsys:emarsys-sdk:3.12.+"
 }

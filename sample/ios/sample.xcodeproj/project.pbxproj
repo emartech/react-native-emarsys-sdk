@@ -11,6 +11,7 @@
 		567811146C94827E8182008F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		84BDA42F30D17505007C50B1 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BDA42E30D17505007C50B1 /* SceneDelegate.swift */; };
 		A6ADC3BAC4B12333E5E5FC90 /* Pods_EMSNotificationService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6F60FA8F2D6463864DFA0B3 /* Pods_EMSNotificationService.framework */; };
 		BB588522F5E07528F0C6FB94 /* Pods_sample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 07F99F5BD05E60427D547003 /* Pods_sample.framework */; };
 		C85075A02DAD340D00EC008F /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C85075992DAD340D00EC008F /* Foundation.ttf */; };
@@ -70,6 +71,7 @@
 		42807F7554A1D21D19F53192 /* Pods-EMSNotificationService.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EMSNotificationService.release.xcconfig"; path = "Target Support Files/Pods-EMSNotificationService/Pods-EMSNotificationService.release.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = sample/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = sample/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		84BDA42E30D17505007C50B1 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = sample/SceneDelegate.swift; sourceTree = "<group>"; };
 		A6F60FA8F2D6463864DFA0B3 /* Pods_EMSNotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EMSNotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA9C423847BC8D4B397C9900 /* Pods-EMSNotificationService.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EMSNotificationService.debug.xcconfig"; path = "Target Support Files/Pods-EMSNotificationService/Pods-EMSNotificationService.debug.xcconfig"; sourceTree = "<group>"; };
 		C850758C2DA8F16400EC008F /* sample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = sample.entitlements; path = sample/sample.entitlements; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 			children = (
 				C850758C2DA8F16400EC008F /* sample.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				84BDA42E30D17505007C50B1 /* SceneDelegate.swift */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
@@ -454,6 +457,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
+				84BDA42F30D17505007C50B1 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
