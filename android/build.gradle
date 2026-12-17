@@ -4,7 +4,7 @@ apply plugin: "com.facebook.react"
 
 // Expo plugin - START
 group = 'com.emarsys.reactnative.expo'
-version = '2.0.0-beta.3'
+version = '2.0.0'
 
 def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
 apply from: expoModulesCorePlugin
@@ -20,7 +20,7 @@ buildscript {
   }
 }
 project.android {
-  compileSdkVersion safeExtGet("compileSdkVersion", 36)
+  compileSdkVersion safeExtGet("compileSdkVersion", 37)
   defaultConfig {
     minSdkVersion safeExtGet("minSdkVersion", 24)
     targetSdkVersion safeExtGet("targetSdkVersion", 36)
@@ -30,8 +30,8 @@ project.android {
 android {
   namespace "com.emarsys.reactnative"
   defaultConfig {
-    versionCode 4
-    versionName "2.0.0-beta.3"
+    versionCode 5
+    versionName "2.0.0"
   }
   kotlinOptions {
     jvmTarget = '17'
@@ -53,8 +53,8 @@ tasks.withType(Test) {
 dependencies {
   implementation "androidx.core:core-ktx:1.16.0"
   implementation "com.facebook.react:react-native:+"
-  api "com.emarsys:emarsys-sdk:3.11.+"
-  api "com.emarsys:emarsys-firebase:3.11.+"
+  api "com.emarsys:emarsys-sdk:3.12.+"
+  api "com.emarsys:emarsys-firebase:3.12.+"
   
   // Test dependencies
   testImplementation "junit:junit:4.13.2"

@@ -1,8 +1,15 @@
+# 2.0.0
+
+## What's new
+
+- Update Emarsys SDK (Android 3.12.+)
+> **Note:** The 1.x line (`react-native-emarsys-wrapper`) moved to the [`v1`](https://github.com/emartech/react-native-emarsys-sdk/tree/v1) branch. `main` now contains the New Architecture and Expo wrapper (`@emartech/react-native-emarsys-sdk`, 2.x).
+
 # 2.0.0-beta.3
 
 ## What's new
 
-- New `setSilentMessageEventHandler()` — see [Set Silent Message Event Handler](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#4-set-silent-message-event-handler)
+- New `setSilentMessageEventHandler()` — see [Set Silent Message Event Handler](https://github.com/emartech/react-native-emarsys-sdk/wiki#4-set-silent-message-event-handler)
 
 # 2.0.0-beta.2
 
@@ -10,7 +17,7 @@
 
 - Expo plugin: support `androidGoogleServicesJsonPath` config option
 - Expo plugin: support `androidSmallNotificationIconPath` config option
-- Expo plugin: automatically inject `-Xskip-metadata-version-check` for Android Kotlin compatibility — see [Android Kotlin compatibility](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#android-kotlin-compatibility)
+- Expo plugin: automatically inject `-Xskip-metadata-version-check` for Android Kotlin compatibility — see [Android Kotlin compatibility](https://github.com/emartech/react-native-emarsys-sdk/wiki#android-kotlin-compatibility)
 - Expo plugin: support iOS Silent Push
 
 ## What's fixed
@@ -19,8 +26,8 @@
 
 ## Breaking changes
 
-- Expo: CocoaPods `use_frameworks!` is required — see [Expo installation](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#expo)
-- Bare React Native: Kotlin 2.4.x required — see [Kotlin compatibility](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#kotlin-compatibility)
+- Expo: CocoaPods `use_frameworks!` is required — see [Expo installation](https://github.com/emartech/react-native-emarsys-sdk/wiki#expo)
+- Bare React Native: Kotlin 2.4.x required — see [Kotlin compatibility](https://github.com/emartech/react-native-emarsys-sdk/wiki#kotlin-compatibility)
 
 # 2.0.0-beta.1
 

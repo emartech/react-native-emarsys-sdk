@@ -3,8 +3,7 @@ name: Sync Wiki
 on:
   push:
     branches:
-      - master
-      - New-Architecture-and-Expo
+      - main
     paths:
       - 'docs/**'
 

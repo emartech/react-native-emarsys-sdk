@@ -31,6 +31,14 @@ target 'reactnativeemarsyssdkexample' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Force every Pods target to the Podfile's minimum deployment target.
+    # EmarsysSDK's podspec declares iOS 14.0, which Xcode 26 rejects
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+      end
+    end
   end
 end
 

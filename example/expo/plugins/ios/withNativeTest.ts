@@ -33,7 +33,7 @@ const withTestFiles = (config) => {
           const match = podfileContent.match(mainTargetRegex);
           
           if (match) {
-            const testTarget = `\n\n  target '${TEST_TARGET_NAME}' do\n    inherit! :complete\n  end`;
+            const testTarget = `\n\n  target '${TEST_TARGET_NAME}' do\n    inherit! :search_paths\n  end`;
             const replacement = `target 'reactnativeemarsyssdkexample' do${match[1]}${testTarget}${match[2]}`;
             podfileContent = podfileContent.replace(mainTargetRegex, replacement);
             fs.writeFileSync(podfilePath, podfileContent, 'utf8');
@@ -159,7 +159,7 @@ const withTestTarget = (config) => {
             }
           }
           buildSettings['INFOPLIST_FILE'] = `${TEST_TARGET_NAME}/Test-Info.plist`;
-          buildSettings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1';
+          buildSettings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.4';
           buildSettings['TEST_HOST'] = '"$(BUILT_PRODUCTS_DIR)/reactnativeemarsyssdkexample.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/reactnativeemarsyssdkexample"';
           buildSettings['BUNDLE_LOADER'] = '"$(TEST_HOST)"';
         }

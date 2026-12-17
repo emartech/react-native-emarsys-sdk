@@ -2542,7 +2542,7 @@ PODS:
     - SocketRocket
   - RNCPushNotificationIOS (1.12.0):
     - React-Core
-  - RNEmarsysSDK (2.0.0-beta.3):
+  - RNEmarsysSDK (2.0.0):
     - boost
     - DoubleConversion
     - EmarsysSDK (~> 3.10.0)
@@ -2902,7 +2902,7 @@ SPEC CHECKSUMS:
   FBLazyVector: 7f47b3463fec4f3acdd9a7e24741908b9c5b493b
   fmt: 530618a01105dae0fa3a2f27c81ae11fa8f67eac
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
-  hermes-engine: 7995f28fd8b3f59811ae402350a36c215112557a
+  hermes-engine: 21e47599635404afe7eea28357939aa57a7019e7
   RCT-Folly: b29feb752b08042c62badaef7d453f3bb5e6ae23
   RCTDeprecation: 66da7829306a6741edb3f866687c13a4938ca5f4
   RCTRequired: c6853c7a563306968f833210c476741e09fc5f61
@@ -2975,11 +2975,11 @@ SPEC CHECKSUMS:
   ReactCodegen: e64165419507ca3a5f85f5ead2593a652578a9cf
   ReactCommon: fb5a2eb6cad3008eabb9cab97d735345708e3677
   RNCPushNotificationIOS: 85957a0534fd1309b4c028ccbe5b1baf9ab5cf57
-  RNEmarsysSDK: 860e5a44bdb7630791cec3f6697405e34b8a2d0e
+  RNEmarsysSDK: 8a3e08de6c195915ef3d84ba4404fe1d3d4a3756
   RNScreens: 199799bdab32fa1e17ebf938b06fec52033e81e5
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 40d1c9b0a92e75e3d9fdaffe6fbe695d72d83de4
 
-PODFILE CHECKSUM: 51d530eaed8dba064e3daa19ddb393cdd8daa86e
+PODFILE CHECKSUM: eca09dd349e57b0919c9dbb0b11934d344d38ebc
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0
