@@ -2,10 +2,10 @@
 
 # React Native wrapper for SAP Emarsys SDK
 
-> **Important**  
-> This wrapper is in Pilot release. Please contact your Client Success Manager before starting the implementation.
+> **Note**  
+> Looking for the 1.x wrapper (`react-native-emarsys-wrapper`)? It now lives on the [`v1`](https://github.com/emartech/react-native-emarsys-sdk/tree/v1) branch. This branch (`main`) contains the New Architecture and Expo wrapper (`@emartech/react-native-emarsys-sdk`, 2.x).
 
-For further information about how to use the wrapper please visit our [Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework "Wiki").
+For further information about how to use the wrapper please visit our [Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki "Wiki").
 
 ## Installation
 
@@ -13,7 +13,7 @@ For further information about how to use the wrapper please visit our [Documenta
 npm install @emartech/react-native-emarsys-sdk
 ```
 
-Check the latest version [here](https://github.com/emartech/react-native-emarsys-sdk/releases)
+Check the latest version on [npm](https://www.npmjs.com/package/@emartech/react-native-emarsys-sdk) or in the [releases](https://github.com/emartech/react-native-emarsys-sdk/releases).
 
 ## Requirements
 
@@ -29,11 +29,11 @@ Check the latest version [here](https://github.com/emartech/react-native-emarsys
 
 The React Native wrapper for SAP Emarsys SDK automatically integrates the **Emarsys SDK** into your Expo app’s native modules.
 
-Please follow our [Expo Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#expo) to set up SAP Emarsys SDK into your Expo app.
+Please follow our [Expo Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki#expo) to set up SAP Emarsys SDK into your Expo app.
 
 ### Without Expo (Bare React Native)
 
-Please follow our [Bare React Native Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki/New-Architecture-and-Expo-framework#bare-react-native) to set up SAP Emarsys SDK natively into your app’s native modules.
+Please follow our [Bare React Native Documentation](https://github.com/emartech/react-native-emarsys-sdk/wiki#bare-react-native) to set up SAP Emarsys SDK natively into your app’s native modules.
 
 ---
 
@@ -47,4 +47,4 @@ Please see our [Code of Conduct](https://github.com/emartech/.github/blob/main/C
 
 ## Licensing
 
-Please see our [LICENSE](https://github.com/emartech/react-native-emarsys-sdk/blob/master/LICENSES) for copyright and license information.
+Please see our [LICENSE](https://github.com/emartech/react-native-emarsys-sdk/blob/main/LICENSES) for copyright and license information.
