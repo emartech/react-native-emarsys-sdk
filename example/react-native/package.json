@@ -11,17 +11,17 @@
     "ios": "react-native run-ios"
   },
   "dependencies": {
+    "@emartech/react-native-emarsys-sdk": "file:../../",
     "@react-native-community/push-notification-ios": "^1.12.0",
     "@react-native-firebase/app": "^23.8.6",
     "@react-native-firebase/messaging": "^23.8.6",
     "@react-native-vector-icons/ionicons": "^12.3.0",
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/native": "^7.1.8",
-    "react": "19.2.0",
-    "react-native": "0.83.5",
-    "@emartech/react-native-emarsys-sdk": "file:../../",
-    "react-native-safe-area-context": "^5.6.0",
-    "react-native-screens": "^4.16.0"
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-screens": "^4.31.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -30,13 +30,13 @@
     "@react-native-community/cli": "20.2.0",
     "@react-native-community/cli-platform-android": "20.2.0",
     "@react-native-community/cli-platform-ios": "20.2.0",
-    "@react-native/babel-preset": "0.83.5",
-    "@react-native/metro-config": "0.83.5",
-    "@react-native/typescript-config": "0.83.5",
-    "@types/react": "^19.1.1",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
+    "@react-native/typescript-config": "0.88.2",
+    "@types/react": "^19.2.0",
     "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.11.0"
   }
 }
