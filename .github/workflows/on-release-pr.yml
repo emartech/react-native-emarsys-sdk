@@ -5,7 +5,7 @@ permissions:
 on:
   pull_request:
     types: [closed]
-    branches: [New-Architecture-and-Expo]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
