@@ -1,4 +1,4 @@
-#import <EmarsysSDK/EMSInlineInAppView.h>
+#import "RNEmarsysBridge.h"
 #import <React/RCTUIManager.h>
 #import <React/RCTViewComponentView.h>
 #import <React/RCTViewManager.h>
@@ -45,7 +45,7 @@ using namespace facebook::react;
 @end
 
 @implementation InlineInAppView {
-  EMSInlineInAppView *_view;
+  RNEmarsysBridgeInlineInAppView *_view;
 }
 
 + (ComponentDescriptorProvider)componentDescriptorProvider {
@@ -55,7 +55,7 @@ using namespace facebook::react;
 - (instancetype)initWithFrame:(CGRect)frame {
   if (self = [super initWithFrame:frame]) {
     _props = InlineInAppViewShadowNode::defaultSharedProps();
-    _view = [[EMSInlineInAppView alloc] init];
+    _view = [[RNEmarsysBridgeInlineInAppView alloc] init];
     
     __weak InlineInAppView *weakSelf = self;
     _view.eventHandler = ^(NSString *eventName, NSDictionary<NSString *, id> *payload) {
@@ -73,7 +73,7 @@ using namespace facebook::react;
       weakSelf.eventEmitter.onClose(InlineInAppViewEventEmitter::OnClose{});
     };
     
-    self.contentView = _view;
+    self.contentView = _view.view;
   }
 
   return self;

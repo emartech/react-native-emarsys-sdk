@@ -1,4 +1,4 @@
-#import <EmarsysSDK/EMSLogic.h>
+@import EmarsysSDK;
 #import "ArrayUtils.h"
 #import "CartItemMapper.h"
 

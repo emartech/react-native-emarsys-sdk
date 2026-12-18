@@ -1,5 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
+#import "RNEmarsysBridge.h"
 #import "EventUtils.h"
 #import "WrapperUtils.h"
 
@@ -34,7 +34,7 @@ RCT_EXPORT_MODULE()
 - (void)setContact:(double)contactFieldId contactFieldValue:(NSString *)contactFieldValue
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys setContactWithContactFieldId:@((int)contactFieldId) contactFieldValue:contactFieldValue
+    [RNEmarsysBridge setContactWithContactFieldId:@((int)contactFieldId) contactFieldValue:contactFieldValue
       completionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
@@ -49,7 +49,7 @@ RCT_EXPORT_MODULE()
 
 - (void)clearContact:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys clearContactWithCompletionBlock:^(NSError *error) {
+    [RNEmarsysBridge clearContactWithCompletionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {
@@ -64,7 +64,7 @@ RCT_EXPORT_MODULE()
 - (void)trackCustomEvent:(NSString *)eventName eventAttributes:(NSDictionary * _Nullable)eventAttributes
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys trackCustomEventWithName:eventName eventAttributes:eventAttributes
+    [RNEmarsysBridge trackCustomEventWithName:eventName eventAttributes:eventAttributes
       completionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
@@ -81,7 +81,7 @@ RCT_EXPORT_MODULE()
   @try {
     NSUserActivity *userActivity = [[NSUserActivity alloc] initWithActivityType:NSUserActivityTypeBrowsingWeb];
     userActivity.webpageURL = [NSURL URLWithString:url];
-    [Emarsys trackDeepLinkWithUserActivity:userActivity sourceHandler:^(NSString *source) {
+    [RNEmarsysBridge trackDeepLinkWithUserActivity:userActivity sourceHandler:^(NSString *source) {
       resolve(source);
     }];
   } @catch (NSException *exception) {

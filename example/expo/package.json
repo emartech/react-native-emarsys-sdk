@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@emartech/react-native-emarsys-sdk": "file:../../",
+    "@expo/vector-icons": "^15.1.1",
     "@react-navigation/bottom-tabs": "^7.22.1",
     "@react-navigation/native": "^7.5.3",
     "expo": "^58.1.4",

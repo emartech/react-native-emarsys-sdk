@@ -1,4 +1,6 @@
+@import EmarsysSDK;
 #import "StorageUtils.h"
+#import "StorageUtils+Config.h"
 
 #define STORE_NAME @"com.emarsys.reactnative"
 

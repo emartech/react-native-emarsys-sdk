@@ -159,7 +159,7 @@ const withTestTarget = (config) => {
             }
           }
           buildSettings['INFOPLIST_FILE'] = `${TEST_TARGET_NAME}/Test-Info.plist`;
-          buildSettings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.4';
+          buildSettings['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0';
           buildSettings['TEST_HOST'] = '"$(BUILT_PRODUCTS_DIR)/reactnativeemarsyssdkexample.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/reactnativeemarsyssdkexample"';
           buildSettings['BUNDLE_LOADER'] = '"$(TEST_HOST)"';
         }

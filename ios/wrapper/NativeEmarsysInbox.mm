@@ -1,7 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
-#import "ArrayUtils.h"
-#import "MessageMapper.h"
+#import "RNEmarsysBridge.h"
 #import "WrapperUtils.h"
 
 #define NAME @"NativeEmarsysInbox"
@@ -20,9 +18,8 @@ RCT_EXPORT_MODULE()
 
 - (void)fetchMessages:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.messageInbox fetchMessagesWithResultBlock:^(EMSInboxResult *inboxResult, NSError *error) {
+    [RNEmarsysBridgeInbox fetchMessagesWithResultBlock:^(NSArray *messages, NSError *error) {
       if (error == nil) {
-        NSArray *messages = [inboxResult.messages map:MessageMapper.toDictionary];
         resolve(messages);
       } else {
         reject(NAME, @"fetchMessages", error);
@@ -36,7 +33,7 @@ RCT_EXPORT_MODULE()
 - (void)addTag:(NSString *)tag messageId:(NSString *)messageId
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.messageInbox addTag:tag forMessage:messageId completionBlock:^(NSError *error) {
+    [RNEmarsysBridgeInbox addTag:tag forMessage:messageId completionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {
@@ -51,7 +48,7 @@ RCT_EXPORT_MODULE()
 - (void)removeTag:(NSString *)tag messageId:(NSString *)messageId
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.messageInbox removeTag:tag fromMessage:messageId completionBlock:^(NSError *error) {
+    [RNEmarsysBridgeInbox removeTag:tag fromMessage:messageId completionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {

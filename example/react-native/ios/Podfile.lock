@@ -3,8 +3,6 @@ PODS:
     - ReactNativeDependencies
   - DoubleConversion (1.1.6):
     - ReactNativeDependencies
-  - EmarsysNotificationService (3.10.2)
-  - EmarsysSDK (3.10.2)
   - fast_float (8.0.0):
     - ReactNativeDependencies
   - FBLazyVector (0.88.2):
@@ -1820,7 +1818,6 @@ PODS:
   - RNCPushNotificationIOS (1.12.0):
     - React-Core
   - RNEmarsysSDK (2.0.0):
-    - EmarsysSDK (~> 3.10.0)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1900,7 +1897,6 @@ PODS:
 DEPENDENCIES:
   - boost (from `build/rndeps-facades/boost`)
   - DoubleConversion (from `build/rndeps-facades/DoubleConversion`)
-  - EmarsysNotificationService (~> 3.10.0)
   - fast_float (from `build/rndeps-facades/fast_float`)
   - FBLazyVector (from `build/rncore-facades/FBLazyVector`)
   - fmt (from `build/rndeps-facades/fmt`)
@@ -1991,11 +1987,6 @@ DEPENDENCIES:
   - RNScreens (from `../node_modules/react-native-screens`)
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
   - Yoga (from `build/rncore-facades/Yoga`)
-
-SPEC REPOS:
-  trunk:
-    - EmarsysNotificationService
-    - EmarsysSDK
 
 EXTERNAL SOURCES:
   boost:
@@ -2185,8 +2176,6 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
-  EmarsysNotificationService: daae4e3c6542e7c4bee838a5a971803df7c7c550
-  EmarsysSDK: bed0b7ebdbb79a0b9b20ae63d08222dd706e481e
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: cda44267cd9e00fbd5ee24a235285661196430b9
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
@@ -2272,11 +2261,11 @@ SPEC CHECKSUMS:
   ReactCommon: e82bb452445a5cd69894437db86bfa6730ea1e0a
   ReactNativeDependencies: fdca3950d3fa317e8fc97d7690e9385aacd44720
   RNCPushNotificationIOS: 85957a0534fd1309b4c028ccbe5b1baf9ab5cf57
-  RNEmarsysSDK: 9069575934b0404ccfd37375e170be3ae94cd9c9
+  RNEmarsysSDK: 1abbab4f3cb7eaef89248d03538e6c70ed8a7047
   RNScreens: c9d086e2d5de6dfa9ab97e11218e044483c90ed6
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: bd042e6726c3396d01f737972a8b1b2b6f4cde02
+PODFILE CHECKSUM: 7b20172287bac9e761efc96a34bccbfc6748decd
 
 COCOAPODS: 1.17.0

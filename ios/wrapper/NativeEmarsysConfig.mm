@@ -1,5 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
+#import "RNEmarsysBridge.h"
 #import "StorageUtils.h"
 #import "WrapperUtils.h"
 
@@ -20,7 +20,7 @@ RCT_EXPORT_MODULE()
 - (void)changeApplicationCode:(NSString * _Nullable)applicationCode
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.config changeApplicationCode:applicationCode completionBlock:^(NSError *error) {
+    [RNEmarsysBridgeConfig changeApplicationCode:applicationCode completionBlock:^(NSError *error) {
       if (error == nil) {
         [StorageUtils setUserDefaultsString:(applicationCode ?: @"") forKey:@"applicationCode"];
         resolve(nil);
@@ -36,7 +36,7 @@ RCT_EXPORT_MODULE()
 - (void)changeMerchantId:(NSString * _Nullable)merchantId
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.config changeMerchantId:merchantId completionBlock:^(NSError *error) {
+    [RNEmarsysBridgeConfig changeMerchantId:merchantId completionBlock:^(NSError *error) {
       if (error == nil) {
         [StorageUtils setUserDefaultsString:(merchantId ?: @"") forKey:@"merchantId"];
         resolve(nil);
@@ -51,7 +51,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getApplicationCode:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *applicationCode = [Emarsys.config applicationCode];
+    NSString *applicationCode = [RNEmarsysBridgeConfig applicationCode];
     resolve(applicationCode);
   } @catch (NSException *exception) {
     reject(NAME, @"getApplicationCode", [NSError errorWithException:exception]);
@@ -60,7 +60,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getMerchantId:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *merchantId = [Emarsys.config merchantId];
+    NSString *merchantId = [RNEmarsysBridgeConfig merchantId];
     resolve(merchantId);
   } @catch (NSException *exception) {
     reject(NAME, @"getMerchantId", [NSError errorWithException:exception]);
@@ -69,7 +69,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getContactFieldId:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSNumber *contactFieldId = [Emarsys.config contactFieldId];
+    NSNumber *contactFieldId = [RNEmarsysBridgeConfig contactFieldId];
     resolve(contactFieldId);
   } @catch (NSException *exception) {
     reject(NAME, @"getContactFieldId", [NSError errorWithException:exception]);
@@ -78,7 +78,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getClientId:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *clientId = [Emarsys.config clientId];
+    NSString *clientId = [RNEmarsysBridgeConfig clientId];
     resolve(clientId);
   } @catch (NSException *exception) {
     reject(NAME, @"getClientId", [NSError errorWithException:exception]);
@@ -87,7 +87,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getLanguageCode:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *languageCode = [Emarsys.config languageCode];
+    NSString *languageCode = [RNEmarsysBridgeConfig languageCode];
     resolve(languageCode);
   } @catch (NSException *exception) {
     reject(NAME, @"getLanguageCode", [NSError errorWithException:exception]);
@@ -96,7 +96,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getSdkVersion:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *sdkVersion = [Emarsys.config sdkVersion];
+    NSString *sdkVersion = [RNEmarsysBridgeConfig sdkVersion];
     resolve(sdkVersion);
   } @catch (NSException *exception) {
     reject(NAME, @"getSdkVersion", [NSError errorWithException:exception]);

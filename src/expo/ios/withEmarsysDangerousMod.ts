@@ -34,19 +34,6 @@ export const withEmarsysDangerousMod: ConfigPlugin<EMSOptions> = (config, _optio
         fs.copyFileSync(path.join(sourceDir, file), path.join(destDir, file));
       }
 
-      // Update Podfile
-      const podfilePath = path.join(projectRoot, 'ios', 'Podfile')
-      const podfile = fs.readFileSync(podfilePath);
-      if (!podfile.includes(`target '${NOTIFICATION_SERVICE_TARGET}'`)) {
-        fs.appendFileSync(podfilePath, `
-target '${NOTIFICATION_SERVICE_TARGET}' do
-  use_frameworks!
-
-  pod 'EmarsysNotificationService', '~> 3.10.0'
-end
-`       );
-      }
-
       return config;
     },
   ]);

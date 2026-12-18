@@ -110,7 +110,7 @@
     @"year": @999
   };
   
-  EMSProduct *result = [ProductMapper toModel:dictionary];
+  id<EMSProductProtocol> result = [ProductMapper toModel:dictionary];
   
   XCTAssertNotNil(result, @"Result should not be nil");
   XCTAssertEqualObjects(result.productId, @"testProductId", @"productId should match");
@@ -135,7 +135,7 @@
 }
 
 - (void)test_toModel_nil {
-  EMSProduct *result = [ProductMapper toModel:nil];
+  id<EMSProductProtocol> result = [ProductMapper toModel:nil];
   
   XCTAssertNil(result, @"Result should be nil");
 }

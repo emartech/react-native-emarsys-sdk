@@ -1,5 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
+#import "RNEmarsysBridge.h"
 #import "WrapperUtils.h"
 
 #define NAME @"NativeEmarsysInApp"
@@ -18,7 +18,7 @@ RCT_EXPORT_MODULE()
 
 - (void)pause:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.inApp pause];
+    [RNEmarsysBridgeInApp pause];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"pause", [NSError errorWithException:exception]);
@@ -27,7 +27,7 @@ RCT_EXPORT_MODULE()
 
 - (void)resume:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.inApp resume];
+    [RNEmarsysBridgeInApp resume];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"resume", [NSError errorWithException:exception]);
@@ -36,7 +36,7 @@ RCT_EXPORT_MODULE()
 
 - (void)isPaused:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    BOOL isPaused = [Emarsys.inApp isPaused];
+    BOOL isPaused = [RNEmarsysBridgeInApp isPaused];
     resolve(@(isPaused));
   } @catch (NSException *exception) {
     reject(NAME, @"isPaused", [NSError errorWithException:exception]);

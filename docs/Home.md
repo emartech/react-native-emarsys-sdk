@@ -186,6 +186,8 @@ The Emarsys SDK for Android is compiled with Kotlin 2.4.x. Expo's toolchain (KSP
 ### Setup
 Emarsys SDK setup should be implemented natively to ensure `setup` method is the first thing to be called. 
 
+> The Emarsys SDK for iOS is added to your app through Swift Package Manager by the wrapper.
+
 #### iOS
 
 ##### SDK Initialisation
@@ -196,8 +198,7 @@ The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `App
 
 objective-c
 ```objective-c
-#import <EmarsysSDK/Emarsys.h>
-#import <EmarsysSDK/EMSConfig.h>
+@import EmarsysSDK;
 #import <RNEmarsysSDK/RNEmarsys.h>
 ```
 
@@ -385,23 +386,18 @@ Push notification could show media content and action buttons besides the title 
 
 1. Add a new Notification Service Extension target to your project.
 
-2. Add the `EmarsysNotificationService` to this target in the `Podfile`.
-```
-target 'EMSNotificationService' do
-  pod 'EmarsysNotificationService'
-end
-```
+2. Add the Emarsys SDK for iOS Swift package (`https://github.com/emartech/ios-emarsys-sdk.git`) to your project, using the same version as the React Native SDK (see `spm_dependency` in `node_modules/@emartech/react-native-emarsys-sdk/ios/RNEmarsysSDK.podspec`).
 
-3. Install pods with the `pod install` command in the iOS workspace directory via terminal.
+3. Add the `EmarsysNotificationExtensionLibrary` product of the package to the Notification Service Extension target only. Do not add it to the app target.
 
-4. Open the `NotificationService.h` in the target, then:
-  - Import the <EmarsysNotificationService/EMSNotificationService.h>.
+4. Open the `NotificationService` file in the target, then:
+  - Import the `EmarsysSDK` module.
   - Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
   - Remove all default implementation in the class.
 
 objective-c
 ```objective-c
-#import <EmarsysNotificationService/EMSNotificationService.h>
+@import EmarsysSDK;
 
 @interface NotificationService : EMSNotificationService
 
@@ -410,7 +406,7 @@ objective-c
 
 swift
 ```swift
-import EmarsysNotificationService
+import EmarsysSDK
 
 class NotificationService: EMSNotificationService {
 

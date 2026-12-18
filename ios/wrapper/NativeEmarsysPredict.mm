@@ -1,10 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
-#import "ArrayUtils.h"
-#import "CartItemMapper.h"
-#import "FilterMapper.h"
-#import "LogicMapper.h"
-#import "ProductMapper.h"
+#import "RNEmarsysBridge.h"
 #import "WrapperUtils.h"
 
 #define NAME @"NativeEmarsysPredict"
@@ -23,7 +18,7 @@ RCT_EXPORT_MODULE()
 
 - (void)trackCart:(NSArray *)items resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackCartWithCartItems:[items map:CartItemMapper.toModel]];
+    [RNEmarsysBridgePredict trackCartWithCartItems:items];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackCart", [NSError errorWithException:exception]);
@@ -33,7 +28,7 @@ RCT_EXPORT_MODULE()
 - (void)trackPurchase:(NSString *)orderId items:(NSArray *)items
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackPurchaseWithOrderId:orderId items:[items map:CartItemMapper.toModel]];
+    [RNEmarsysBridgePredict trackPurchaseWithOrderId:orderId items:items];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackPurchase", [NSError errorWithException:exception]);
@@ -42,7 +37,7 @@ RCT_EXPORT_MODULE()
 
 - (void)trackItemView:(NSString *)itemId resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackItemViewWithItemId:itemId];
+    [RNEmarsysBridgePredict trackItemViewWithItemId:itemId];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackItemView", [NSError errorWithException:exception]);
@@ -51,7 +46,7 @@ RCT_EXPORT_MODULE()
 
 - (void)trackCategoryView:(NSString *)categoryPath resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackCategoryViewWithCategoryPath:categoryPath];
+    [RNEmarsysBridgePredict trackCategoryViewWithCategoryPath:categoryPath];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackCategoryView", [NSError errorWithException:exception]);
@@ -60,7 +55,7 @@ RCT_EXPORT_MODULE()
 
 - (void)trackSearchTerm:(NSString *)searchTerm resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackSearchWithSearchTerm:searchTerm];
+    [RNEmarsysBridgePredict trackSearchWithSearchTerm:searchTerm];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackSearchTerm", [NSError errorWithException:exception]);
@@ -70,7 +65,7 @@ RCT_EXPORT_MODULE()
 - (void)trackTag:(NSString *)tag attributes:(NSDictionary * _Nullable)attributes
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackTag:tag withAttributes:attributes];
+    [RNEmarsysBridgePredict trackTag:tag withAttributes:attributes];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackTag", [NSError errorWithException:exception]);
@@ -81,13 +76,11 @@ RCT_EXPORT_MODULE()
   limit:(NSNumber *)limit availabilityZone:(NSString * _Nullable)availabilityZone
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict recommendProductsWithLogic:[LogicMapper toModel:logic]
-      filters:[filters map:FilterMapper.toModel]
-      limit:limit availabilityZone:availabilityZone
-      productsBlock:^(NSArray<id<EMSProductProtocol>> *products, NSError *error) {
+    [RNEmarsysBridgePredict recommendProductsWithLogic:logic
+      filters:filters limit:limit availabilityZone:availabilityZone
+      productsBlock:^(NSArray *products, NSError *error) {
       if (error == nil) {
-        NSArray *_products = [products map:ProductMapper.toDictionary];
-        resolve(_products);
+        resolve(products);
       } else {
         reject(NAME, @"recommendProducts", error);
       }
@@ -100,7 +93,7 @@ RCT_EXPORT_MODULE()
 - (void)trackRecommendationClick:(NSDictionary *)product
   resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.predict trackRecommendationClick:[ProductMapper toModel:product]];
+    [RNEmarsysBridgePredict trackRecommendationClick:product];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"trackRecommendationClick", [NSError errorWithException:exception]);

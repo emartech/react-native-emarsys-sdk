@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { ExpoConfig } from 'expo/config';
 import { type EMSOptions } from '../../../src/expo/withEmarsysPlugin';
 import { withEmarsysXcodeProject } from '../../../src/expo/ios/withEmarsysXcodeProject';
@@ -31,6 +33,9 @@ describe('withEmarsysXcodeProject', () => {
       addPbxGroup: jest.MockedFunction<any>;
       addToPbxGroup: jest.MockedFunction<any>;
       addBuildPhase: jest.MockedFunction<any>;
+      generateUuid: jest.MockedFunction<any>;
+      getFirstProject: jest.MockedFunction<any>;
+      pbxNativeTargetSection: jest.MockedFunction<any>;
     };
   };
 
@@ -83,6 +88,9 @@ describe('withEmarsysXcodeProject', () => {
         addPbxGroup: jest.fn(),
         addToPbxGroup: jest.fn(),
         addBuildPhase: jest.fn(),
+        generateUuid: jest.fn(),
+        getFirstProject: jest.fn(),
+        pbxNativeTargetSection: jest.fn(),
       }
     } as XcodeProjectConfig;
     
@@ -95,6 +103,12 @@ describe('withEmarsysXcodeProject', () => {
     mockConfig.modResults.pbxGroupByName.mockReturnValue(null); // Group doesn't exist initially
     mockConfig.modResults.addTarget.mockReturnValue({ uuid: 'target-uuid-123' });
     mockConfig.modResults.addPbxGroup.mockReturnValue({ uuid: 'group-uuid-123' });
+
+    let uuidCounter = 0;
+    mockConfig.modResults.generateUuid.mockImplementation(() => `generated-uuid-${++uuidCounter}`);
+    mockConfig.modResults.getFirstProject.mockReturnValue({ firstProject: {} });
+    mockConfig.modResults.pbxNativeTargetSection.mockReturnValue({ 'target-uuid-123': {} });
+    mockConfig.modResults.addBuildPhase.mockReturnValue({ uuid: 'phase-uuid', buildPhase: { files: [] } });
 
     // Spy on console.log
     consoleLogSpy = jest.spyOn(console, 'log').mockImplementation();
@@ -130,6 +144,108 @@ describe('withEmarsysXcodeProject', () => {
     // Test that empty options can be created
     const emptyOptions = {} as EMSOptions;
     expect(typeof emptyOptions).toBe('object');
+  });
+
+  describe('Swift Package Manager', () => {
+    const PACKAGE_URL = 'https://github.com/emartech/ios-emarsys-sdk.git';
+
+    const run = () => {
+      withEmarsysXcodeProject(mockConfig, mockOptions);
+      const objects = mockConfig.modResults.hash.project.objects;
+      return {
+        objects,
+        packages: objects['XCRemoteSwiftPackageReference'],
+        products: objects['XCSwiftPackageProductDependency'],
+      };
+    };
+
+    it('should add the Emarsys SDK package reference with an up-to-next-minor requirement matching the podspec', () => {
+      const podspec = fs.readFileSync(path.join(__dirname, '../../../ios/RNEmarsysSDK.podspec'), 'utf8');
+      const podspecVersion = /minimumVersion: '([^']+)'/.exec(podspec)?.[1];
+      expect(podspecVersion).toBeDefined();
+
+      const { packages } = run();
+
+      const packageUuid = Object.keys(packages).find((key) => !key.endsWith('_comment'))!;
+      expect(packages[packageUuid]).toEqual({
+        isa: 'XCRemoteSwiftPackageReference',
+        repositoryURL: `"${PACKAGE_URL}"`,
+        requirement: { kind: 'upToNextMinorVersion', minimumVersion: podspecVersion },
+      });
+    });
+
+    it('should register the package on the project', () => {
+      const pbxProject: any = {};
+      mockConfig.modResults.getFirstProject.mockReturnValue({ firstProject: pbxProject });
+
+      const { packages } = run();
+
+      const packageUuid = Object.keys(packages).find((key) => !key.endsWith('_comment'))!;
+      expect(pbxProject.packageReferences).toEqual([
+        { value: packageUuid, comment: 'XCRemoteSwiftPackageReference "ios-emarsys-sdk"' },
+      ]);
+    });
+
+    it('should add the EmarsysNotificationExtensionLibrary product to the NotificationService target', () => {
+      const nativeTarget: any = {};
+      mockConfig.modResults.pbxNativeTargetSection.mockReturnValue({ 'target-uuid-123': nativeTarget });
+
+      const { packages, products } = run();
+
+      const packageUuid = Object.keys(packages).find((key) => !key.endsWith('_comment'))!;
+      const productUuid = Object.keys(products).find((key) => !key.endsWith('_comment'))!;
+      expect(products[productUuid]).toMatchObject({
+        isa: 'XCSwiftPackageProductDependency',
+        package: packageUuid,
+        productName: 'EmarsysNotificationExtensionLibrary',
+      });
+      expect(nativeTarget.packageProductDependencies).toEqual([
+        { value: productUuid, comment: 'EmarsysNotificationExtensionLibrary' },
+      ]);
+    });
+
+    it('should link the product in a Frameworks build phase of the target', () => {
+      const frameworksPhase = { uuid: 'phase-uuid', buildPhase: { files: [] as any[] } };
+      mockConfig.modResults.addBuildPhase.mockImplementation((_files: any, type: string) =>
+        type === 'PBXFrameworksBuildPhase' ? frameworksPhase : { uuid: 'other', buildPhase: { files: [] } }
+      );
+
+      const { objects, products } = run();
+
+      expect(mockConfig.modResults.addBuildPhase).toHaveBeenCalledWith(
+        [], 'PBXFrameworksBuildPhase', 'Frameworks', 'target-uuid-123'
+      );
+      const productUuid = Object.keys(products).find((key) => !key.endsWith('_comment'))!;
+      expect(frameworksPhase.buildPhase.files).toHaveLength(1);
+      const buildFileUuid = frameworksPhase.buildPhase.files[0].value;
+      expect(objects['PBXBuildFile'][buildFileUuid]).toEqual(
+        expect.objectContaining({ isa: 'PBXBuildFile', productRef: productUuid })
+      );
+    });
+
+    it('should reuse an existing package reference to the Emarsys SDK', () => {
+      mockConfig.modResults.hash.project.objects['XCRemoteSwiftPackageReference'] = {
+        'existing-package': { isa: 'XCRemoteSwiftPackageReference', repositoryURL: `"${PACKAGE_URL}"` },
+        'existing-package_comment': 'XCRemoteSwiftPackageReference "ios-emarsys-sdk"',
+      };
+      const pbxProject: any = {};
+      mockConfig.modResults.getFirstProject.mockReturnValue({ firstProject: pbxProject });
+
+      const { packages, products } = run();
+
+      expect(Object.keys(packages).filter((key) => !key.endsWith('_comment'))).toEqual(['existing-package']);
+      expect(pbxProject.packageReferences).toBeUndefined();
+      const productUuid = Object.keys(products).find((key) => !key.endsWith('_comment'))!;
+      expect(products[productUuid].package).toBe('existing-package');
+    });
+
+    it('should not touch the packages when the NotificationService target already exists', () => {
+      mockConfig.modResults.pbxGroupByName.mockReturnValue({ uuid: 'existing-group' });
+
+      withEmarsysXcodeProject(mockConfig, mockOptions);
+
+      expect(mockConfig.modResults.hash.project.objects['XCRemoteSwiftPackageReference']).toBeUndefined();
+    });
   });
 
   describe('NotificationService target handling', () => {
@@ -411,7 +527,10 @@ describe('withEmarsysXcodeProject', () => {
           addTarget: jest.fn().mockReturnValue({ uuid: 'target-uuid' }),
           addPbxGroup: jest.fn().mockReturnValue({ uuid: 'group-uuid' }),
           addToPbxGroup: jest.fn(),
-          addBuildPhase: jest.fn(),
+          addBuildPhase: jest.fn().mockReturnValue({ uuid: 'phase-uuid', buildPhase: { files: [] } }),
+          generateUuid: jest.fn().mockReturnValue('generated-uuid'),
+          getFirstProject: jest.fn().mockReturnValue({ firstProject: {} }),
+          pbxNativeTargetSection: jest.fn().mockReturnValue({ 'target-uuid': {} }),
         }
       };
       

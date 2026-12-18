@@ -1,10 +1,9 @@
-#import <EmarsysSDK/EMSProduct.h>
-#import <EmarsysSDK/EMSProductProtocol.h>
+@import EmarsysSDK;
 #import "Mapper.h"
 
 @interface ProductMapper : NSObject
 
 + (Mapper)toDictionary;
-+ (EMSProduct *)toModel:(NSDictionary *)dictionary;
++ (id<EMSProductProtocol>)toModel:(NSDictionary *)dictionary;
 
 @end

@@ -6,6 +6,10 @@ const NOTIFICATION_SERVICE_FILES = [
   'NotificationService.swift',
   'NotificationService-Info.plist'
 ];
+const EMARSYS_SDK_PACKAGE_URL = 'https://github.com/emartech/ios-emarsys-sdk.git';
+const EMARSYS_SDK_PACKAGE_COMMENT = 'XCRemoteSwiftPackageReference "ios-emarsys-sdk"';
+const EMARSYS_SDK_MINIMUM_VERSION = '3.11.0';
+const NOTIFICATION_SERVICE_PRODUCT = 'EmarsysNotificationExtensionLibrary';
 
 export const withEmarsysXcodeProject: ConfigPlugin<EMSOptions> = (config, _options) =>
   withXcodeProject(config, (config) => {
@@ -48,6 +52,9 @@ export const withEmarsysXcodeProject: ConfigPlugin<EMSOptions> = (config, _optio
       target.uuid
     );
 
+    // Link the Emarsys SDK Swift package
+    addNotificationServicePackage(config.modResults, target.uuid);
+
     // Set build settings
     const configurations = config.modResults.hash.project.objects['XCBuildConfiguration'];
     let existingBuildSettings;
@@ -77,3 +84,57 @@ export const withEmarsysXcodeProject: ConfigPlugin<EMSOptions> = (config, _optio
 
     return config;
   });
+
+// The `xcode` library has no Swift Package Manager API, so the objects are written directly.
+const addNotificationServicePackage = (project: any, targetUuid: string) => {
+  const objects = project.hash.project.objects;
+  objects['XCRemoteSwiftPackageReference'] = objects['XCRemoteSwiftPackageReference'] || {};
+  objects['XCSwiftPackageProductDependency'] = objects['XCSwiftPackageProductDependency'] || {};
+  objects['PBXBuildFile'] = objects['PBXBuildFile'] || {};
+
+  const packages = objects['XCRemoteSwiftPackageReference'];
+  let packageUuid = Object.keys(packages).find(
+    (key) => !key.endsWith('_comment') && String(packages[key].repositoryURL).replace(/"/g, '') === EMARSYS_SDK_PACKAGE_URL
+  );
+  if (!packageUuid) {
+    packageUuid = project.generateUuid() as string;
+    packages[packageUuid] = {
+      isa: 'XCRemoteSwiftPackageReference',
+      repositoryURL: `"${EMARSYS_SDK_PACKAGE_URL}"`,
+      requirement: {
+        kind: 'upToNextMinorVersion',
+        minimumVersion: EMARSYS_SDK_MINIMUM_VERSION,
+      },
+    };
+    packages[`${packageUuid}_comment`] = EMARSYS_SDK_PACKAGE_COMMENT;
+
+    const pbxProject = project.getFirstProject().firstProject;
+    pbxProject.packageReferences = pbxProject.packageReferences || [];
+    pbxProject.packageReferences.push({ value: packageUuid, comment: EMARSYS_SDK_PACKAGE_COMMENT });
+  }
+
+  const productUuid = project.generateUuid() as string;
+  objects['XCSwiftPackageProductDependency'][productUuid] = {
+    isa: 'XCSwiftPackageProductDependency',
+    package: packageUuid,
+    package_comment: EMARSYS_SDK_PACKAGE_COMMENT,
+    productName: NOTIFICATION_SERVICE_PRODUCT,
+  };
+  objects['XCSwiftPackageProductDependency'][`${productUuid}_comment`] = NOTIFICATION_SERVICE_PRODUCT;
+
+  const nativeTarget = project.pbxNativeTargetSection()[targetUuid];
+  nativeTarget.packageProductDependencies = nativeTarget.packageProductDependencies || [];
+  nativeTarget.packageProductDependencies.push({ value: productUuid, comment: NOTIFICATION_SERVICE_PRODUCT });
+
+  const buildFileUuid = project.generateUuid() as string;
+  const buildFileComment = `${NOTIFICATION_SERVICE_PRODUCT} in Frameworks`;
+  objects['PBXBuildFile'][buildFileUuid] = {
+    isa: 'PBXBuildFile',
+    productRef: productUuid,
+    productRef_comment: NOTIFICATION_SERVICE_PRODUCT,
+  };
+  objects['PBXBuildFile'][`${buildFileUuid}_comment`] = buildFileComment;
+
+  const frameworksPhase = project.addBuildPhase([], 'PBXFrameworksBuildPhase', 'Frameworks', targetUuid);
+  frameworksPhase.buildPhase.files.push({ value: buildFileUuid, comment: buildFileComment });
+};

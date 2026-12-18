@@ -23,6 +23,8 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 PACKAGE_JSON_PATH="$PROJECT_ROOT/package.json"
 ANDROID_GRADLE_PATH="$PROJECT_ROOT/android/build.gradle"
 IOS_PODSPEC_PATH="$PROJECT_ROOT/ios/RNEmarsysSDK.podspec"
+IOS_EXPO_PLUGIN_PATH="$PROJECT_ROOT/src/expo/ios/withEmarsysXcodeProject.ts"
+IOS_EXAMPLE_PBXPROJ_PATH="$PROJECT_ROOT/example/react-native/ios/reactnativeemarsyssdkexample.xcodeproj/project.pbxproj"
 CHANGELOG_PATH="$PROJECT_ROOT/CHANGELOG.md"
 
 # Function to get current versions
@@ -48,7 +50,7 @@ get_current_versions() {
     
     # Get current iOS SDK version
     if [ -f "$IOS_PODSPEC_PATH" ]; then
-        CURRENT_IOS_SDK=$(grep "s\.dependency 'EmarsysSDK'" "$IOS_PODSPEC_PATH" | sed "s/.*'~> \([^']*\)'.*/\1/")
+        CURRENT_IOS_SDK=$(grep -oE "minimumVersion: '[^']*'" "$IOS_PODSPEC_PATH" | head -1 | sed "s/minimumVersion: '\(.*\)'/\1/")
         echo -e "${WHITE}   🍎 iOS SDK: ${YELLOW}$CURRENT_IOS_SDK${NC}"
     fi
     echo ""
@@ -367,7 +369,7 @@ check_git_status() {
 
 # Main script
 echo -e "${BOLD}${GREEN}🚀 React Native Emarsys SDK - Version Updater${NC}"
-echo -e "${WHITE}This tool will guide you through updating package and Android versions.${NC}"
+echo -e "${WHITE}This tool will guide you through updating package, Android SDK and iOS SDK versions.${NC}"
 echo ""
 
 # Check git status first
@@ -690,16 +692,36 @@ else
     UPDATE_SUCCESS=false
 fi
 
-# Update iOS podspec
-if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
-    echo -ne "${WHITE}   📝 Updating RNEmarsysSDK.podspec... ${NC}"
-    if sed -i.tmp "s/'EmarsysSDK', '~> $CURRENT_IOS_SDK'/'EmarsysSDK', '~> $NEW_IOS_SDK'/" "$IOS_PODSPEC_PATH" 2>/dev/null; then
-        rm "$IOS_PODSPEC_PATH.tmp"
+# Update the Emarsys SDK for iOS version. It is declared in three places that must stay in sync
+# (scripts/check-version-consistency.sh verifies this):
+#   - ios/RNEmarsysSDK.podspec                          (spm_dependency used by React Native / Expo apps)
+#   - src/expo/ios/withEmarsysXcodeProject.ts           (package added to the Expo NotificationService extension)
+#   - example/react-native/.../project.pbxproj          (package added to the example's NotificationService extension)
+replace_in_file() {
+    local description="$1"
+    local file="$2"
+    local expression="$3"
+
+    echo -ne "${WHITE}   📝 Updating $description... ${NC}"
+    if sed -i.tmp -e "$expression" "$file" 2>/dev/null && ! cmp -s "$file" "$file.tmp"; then
+        rm -f "$file.tmp"
         echo -e "${GREEN}✓${NC}"
     else
-        echo -e "${RED}✗${NC}"
+        # Nothing matched (or sed failed): restore the file and report it instead of silently continuing
+        [ -f "$file.tmp" ] && mv "$file.tmp" "$file"
+        echo -e "${RED}✗ (pattern not found)${NC}"
         UPDATE_SUCCESS=false
     fi
+}
+
+if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
+    current_ios_sdk_escaped=$(printf '%s\n' "$CURRENT_IOS_SDK" | sed 's/[[\.*^$()+?{|]/\\&/g')
+    replace_in_file "RNEmarsysSDK.podspec" "$IOS_PODSPEC_PATH" \
+        "s/minimumVersion: '$current_ios_sdk_escaped'/minimumVersion: '$NEW_IOS_SDK'/"
+    replace_in_file "Expo plugin (withEmarsysXcodeProject.ts)" "$IOS_EXPO_PLUGIN_PATH" \
+        "s/EMARSYS_SDK_MINIMUM_VERSION = '$current_ios_sdk_escaped'/EMARSYS_SDK_MINIMUM_VERSION = '$NEW_IOS_SDK'/"
+    replace_in_file "React Native example Xcode project" "$IOS_EXAMPLE_PBXPROJ_PATH" \
+        "s/minimumVersion = $current_ios_sdk_escaped;/minimumVersion = $NEW_IOS_SDK;/"
 fi
 
 echo ""
@@ -707,6 +729,14 @@ echo ""
 if [ "$UPDATE_SUCCESS" = true ]; then
     echo -e "${GREEN}${BOLD}🎉 Version update completed successfully!${NC}"
     echo ""
+
+    if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
+        echo -e "${YELLOW}${BOLD}⚠️  iOS SDK updated: check its minimum iOS version${NC}"
+        echo -e "${WHITE}Compare ${CYAN}platforms${WHITE} in https://github.com/emartech/ios-emarsys-sdk/blob/$LATEST_IOS/Package.swift with the iOS${NC}"
+        echo -e "${WHITE}deployment target used here. If it was raised, also update ios/RNEmarsysSDK.podspec,${NC}"
+        echo -e "${WHITE}README.md (Requirements), the example apps (Podfile, Xcode project, app.json) and the CHANGELOG.${NC}"
+        echo ""
+    fi
     
     # Interactive next steps
     echo -e "${CYAN}${BOLD}📝 Next Steps - Let's go through them together:${NC}"

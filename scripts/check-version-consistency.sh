@@ -8,8 +8,11 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKG="$PROJECT_ROOT/package.json"
 GRADLE="$PROJECT_ROOT/android/build.gradle"
 CHANGELOG="$PROJECT_ROOT/CHANGELOG.md"
+PODSPEC="$PROJECT_ROOT/ios/RNEmarsysSDK.podspec"
+EXPO_PLUGIN="$PROJECT_ROOT/src/expo/ios/withEmarsysXcodeProject.ts"
+EXAMPLE_PBXPROJ="$PROJECT_ROOT/example/react-native/ios/reactnativeemarsyssdkexample.xcodeproj/project.pbxproj"
 
-for f in "$PKG" "$GRADLE" "$CHANGELOG"; do
+for f in "$PKG" "$GRADLE" "$CHANGELOG" "$PODSPEC" "$EXPO_PLUGIN" "$EXAMPLE_PBXPROJ"; do
   if [ ! -f "$f" ]; then
     echo "ERROR: required file not found: $f" >&2
     exit 1
@@ -46,5 +49,29 @@ if [ "$VERSION_PKG" != "$VERSION_GRADLE" ] || [ "$VERSION_PKG" != "$VERSION_CHAN
   exit 1
 fi
 
+# The Emarsys SDK for iOS version is declared in several places that must stay in sync.
+IOS_SDK_PODSPEC=$(grep -oE "minimumVersion: '[^']*'" "$PODSPEC" | head -1 | sed "s/minimumVersion: '\(.*\)'/\1/")
+IOS_SDK_EXPO_PLUGIN=$(grep -oE "EMARSYS_SDK_MINIMUM_VERSION = '[^']*'" "$EXPO_PLUGIN" | head -1 | sed "s/.*= '\(.*\)'/\1/")
+IOS_SDK_EXAMPLE=$(grep -oE "minimumVersion = [0-9.]+;" "$EXAMPLE_PBXPROJ" | head -1 | sed 's/minimumVersion = \(.*\);/\1/')
+
+for pair in "podspec:$IOS_SDK_PODSPEC" "Expo plugin:$IOS_SDK_EXPO_PLUGIN" "RN example Xcode project:$IOS_SDK_EXAMPLE"; do
+  if [ -z "${pair#*:}" ]; then
+    echo "ERROR: could not extract the Emarsys SDK for iOS version from the ${pair%%:*}" >&2; exit 1
+  fi
+done
+
 echo ""
-echo "OK: all sources agree on version $VERSION_PKG"
+echo "Emarsys SDK for iOS version sources:"
+echo "  RNEmarsysSDK.podspec            : $IOS_SDK_PODSPEC"
+echo "  withEmarsysXcodeProject.ts      : $IOS_SDK_EXPO_PLUGIN"
+echo "  RN example project.pbxproj      : $IOS_SDK_EXAMPLE"
+
+if [ "$IOS_SDK_PODSPEC" != "$IOS_SDK_EXPO_PLUGIN" ] || [ "$IOS_SDK_PODSPEC" != "$IOS_SDK_EXAMPLE" ]; then
+  echo "" >&2
+  echo "ERROR: Emarsys SDK for iOS version mismatch detected." >&2
+  echo "Run ./update to update them together, or fix the diverging file manually." >&2
+  exit 1
+fi
+
+echo ""
+echo "OK: all sources agree on version $VERSION_PKG (Emarsys SDK for iOS $IOS_SDK_PODSPEC)"

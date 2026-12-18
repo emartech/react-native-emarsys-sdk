@@ -1,4 +1,5 @@
 #import "RNEmarsys.h"
+#import "EventUtils.h"
 
 @implementation RNEmarsys
 

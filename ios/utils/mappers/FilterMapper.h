@@ -1,4 +1,4 @@
-#import <EmarsysSDK/EMSRecommendationFilter.h>
+@import EmarsysSDK;
 #import "Mapper.h"
 
 @interface FilterMapper : NSObject

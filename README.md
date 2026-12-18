@@ -17,9 +17,9 @@ Check the latest version on [npm](https://www.npmjs.com/package/@emartech/react-
 
 ## Requirements
 
-- React Native version 0.68 or higher, with New Architecture enabled.
-- Android minSdkVersion 24 or higher, compileSdkVersion 36 or higher.
-- iOS deployment target 14 or higher.
+- React Native version 0.85 or higher, with New Architecture enabled.
+- Android minSdkVersion 24 or higher, compileSdkVersion 37 or higher.
+- iOS deployment target 17 or higher.
 
 ---
 
