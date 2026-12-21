@@ -8,6 +8,7 @@
     - [iOS](#ios)
       - [SDK Initialisation](#sdk-initialisation)
     - [Android](#android)
+      - [Kotlin compatibility](#kotlin-compatibility)
       - [Firebase](#firebase)
       - [Emarsys SDK dependency](#emarsys-sdk-dependency)
       - [Messaging service](#messaging-service)
@@ -78,10 +79,11 @@
 # Native Integration
 
 ## Setup
-Emarsys SDK setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
+Emarsys SDK setup should be implemented natively to ensure `setup` method is the first thing to be called. 
+
+> The Emarsys SDK for iOS is added to your app through Swift Package Manager by the wrapper.
 
 ### iOS
-Please, follow the steps on the Emarsys SDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys SDK imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
 
@@ -91,8 +93,7 @@ The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `App
 
 objective-c
 ```objective-c
-#import <EmarsysSDK/Emarsys.h>
-#import <EmarsysSDK/EMSConfig.h>
+@import EmarsysSDK;
 #import <RNEmarsysWrapper/RNEmarsysEventHandler.h>
 ```
 
@@ -143,6 +144,32 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Android
 
+#### Kotlin compatibility
+
+The Emarsys SDK for Android is compiled with Kotlin 2.4.x. Your project must use a matching Kotlin version to avoid the following build error:
+
+```
+Module was compiled with an incompatible version of Kotlin.
+The binary version of its metadata is 2.4.0, expected version is 2.1.0.
+```
+
+In your root `android/build.gradle`, set `kotlinVersion` to `2.4.0` and pin the compiler plugin explicitly so it takes precedence over the version bundled with the React Native Gradle plugin:
+
+```groovy
+buildscript {
+    ext {
+        kotlinVersion = "2.4.0"
+        // ...
+    }
+    dependencies {
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}")
+        // ...
+    }
+}
+```
+
+> **Note:** The React Native Gradle plugin ships its own Kotlin version via a composite build. Pinning the classpath explicitly as shown above is required for it to be overridden.
+
 #### Firebase
 
 Follow Google's instructions to add the Google Play Services gradle plugin to your project: https://developers.google.com/android/guides/google-services-plugin
@@ -165,7 +192,7 @@ dependencies {
 When the push token arrives from Firebase, we need to set it using `Emarsys.push.setPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `setPushToken` and `trackMessageOpen` calls for you, please register the service in your `android/app/AndroidManifest.xml` file.
 
 ```xml
-<service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
+<service android:name="com.emarsys.service.EmarsysFirebaseMessagingService" android:exported="false">
   <intent-filter>
 		<action android:name="com.google.firebase.MESSAGING_EVENT" />
 	</intent-filter>
@@ -231,6 +258,8 @@ override fun onCreate() {
 ### Android
 The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of `MessagingService`, please use the `setPushToken()` method, to set the push token.
 
+For Android 8.0 (API level 26) and higher, you need to create notification channels. Please refer to the [Android Oreo Channels documentation](https://github.com/emartech/android-emarsys-sdk/wiki/Android-Oreo-Channels) for detailed instructions.
+
 ### iOS
 The push token has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
 
@@ -258,26 +287,18 @@ Push notification could show media content and action buttons besides the title 
 
 1. Add a new Notification Service Extension target to your project.
 
-2. Add the `EmarsysNotificationService` to this target in the `Podfile`.
-```
-target 'Emarsys Sample' do
-  pod 'EmarsysSDK'
-end
+2. Add the Emarsys SDK for iOS Swift package (`https://github.com/emartech/ios-emarsys-sdk.git`) to your project, using the same version as the React Native wrapper (see `spm_dependency` in `node_modules/react-native-emarsys-wrapper/RNEmarsysWrapper.podspec`).
 
-target 'EMSNotificationService' do
-  pod 'EmarsysNotificationService'
-end
-```
+3. Add the `EmarsysNotificationExtensionLibrary` product of the package to the Notification Service Extension target only. Do not add it to the app target.
 
-3. Install pods with the `pod install` command in the iOS workspace directory via terminal.
-
-4. Open the `NotificationService.h` in the target, then:
-  - Import the <EmarsysNotificationService/EMSNotificationService.h>.
+4. Open the `NotificationService` file in the target, then:
+  - Import the `EmarsysSDK` module.
   - Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
+  - Remove all default implementation in the class.
 
 objective-c
 ```objective-c
-#import <EmarsysNotificationService/EMSNotificationService.h>
+@import EmarsysSDK;
 
 @interface NotificationService : EMSNotificationService
 
@@ -286,12 +307,16 @@ objective-c
 
 swift
 ```swift
-import EmarsysNotificationService
+import EmarsysSDK
 
 class NotificationService: EMSNotificationService {
 
 }
 ```
+
+> `Note`
+>
+> The `NotificationService` class should remain empty. All functionality is handled by the `EMSNotificationService` base class.
 
 ### Silent Push
 
