@@ -13,11 +13,16 @@ Pod::Spec.new do |s|
 	s.license       = "MIT"
 	# s.license     = { :type => "MIT", :file => "FILE_LICENSE" }
 	s.author        = { "author" => "author@domain.cn" }
-	s.platform      = :ios, "11.0"
+	s.platform      = :ios, "17.0"
 	s.source = { :git => "https://git@github.com/emartech/react-native-emarsys-sdk.git",  :tag => "#{s.version}" }
 	s.source_files  = "ios/*.{h,m}"
 	s.requires_arc  = true
-	s.dependency "React", ">= 0.67.3"
-	s.dependency "EmarsysSDK", "~> 3.10.0"
+	s.dependency "React", ">= 0.75.0"
+
+	spm_dependency(s,
+		url: "https://github.com/emartech/ios-emarsys-sdk.git",
+		requirement: { kind: "upToNextMinorVersion", minimumVersion: "3.11.0" },
+		products: ["EmarsysSDKLibrary"]
+	)
 
 end

@@ -41,8 +41,11 @@ The scripts update the following files and versions:
 3. **Android App Versions** (derived from package version):
    - `android/build.gradle` - Updates `versionCode` (minor version number) and `versionName` (major.minor)
 
-4. **iOS SDK Version** (in 1 file):
-   - `RNEmarsysWrapper.podspec` - Updates the `EmarsysSDK` dependency version
+4. **iOS SDK Version** (in 2 files, the Emarsys SDK for iOS is added via Swift Package Manager):
+   - `RNEmarsysWrapper.podspec` - Updates the `minimumVersion` of the `spm_dependency` (up to next minor version)
+   - `sample/ios/sample.xcodeproj/project.pbxproj` - Updates the `minimumVersion` of the Swift package used by the sample's `NotificationService` extension
+
+   If the new iOS SDK raises its minimum iOS version (see `platforms` in its `Package.swift`), the script reminds you to also update the deployment target in the podspec, the README, the sample app and the CHANGELOG.
 
 ## Available Scripts
 
@@ -173,6 +176,7 @@ Update to: 1.26.0
    📝 Updating package.json... ✓
    📝 Updating Android build.gradle... ✓
    📝 Updating RNEmarsysWrapper.podspec... ✓
+   📝 Updating sample iOS Xcode project... ✓
 
 🎉 Version update completed successfully!
 
@@ -239,4 +243,5 @@ The script automatically derives Android app versions from the package version:
 The script automatically detects and updates these files:
 - `package.json` - Main package metadata
 - `android/build.gradle` - Android app and SDK versions
-- `RNEmarsysWrapper.podspec` - iOS SDK dependency
+- `RNEmarsysWrapper.podspec` - iOS SDK Swift package requirement
+- `sample/ios/sample.xcodeproj/project.pbxproj` - iOS SDK Swift package requirement of the sample app

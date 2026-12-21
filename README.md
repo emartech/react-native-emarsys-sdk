@@ -23,9 +23,9 @@ This implementation is based on the legacy native UI system and **will not be up
 
 ## Requirements
 
-- React Native version 0.67.3 or higher.
-- The minimum Android version should be at least API level 24. Requires compileSdkVersion 31 or higher.
-- The iOS target should be iOS 11 or higher. In order to be able to send push messages to your app, you need to have certifications from Apple Push Notification service (APNs).
+- React Native version 0.75.0 or higher.
+- The minimum Android version should be at least API level 24. Requires compileSdkVersion 37 or higher.
+- The iOS target should be iOS 17 or higher. In order to be able to send push messages to your app, you need to have certifications from Apple Push Notification service (APNs).
 
 ## Contributing
 

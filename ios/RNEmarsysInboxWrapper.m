@@ -1,11 +1,6 @@
 #import "RNEmarsysInboxWrapper.h"
 
-#import "Emarsys.h"
-#import "EMSMessage.h"
-#import "EMSAppEventActionModel.h"
-#import "EMSOpenExternalUrlActionModel.h"
-#import "EMSCustomEventActionModel.h"
-#import "EMSDismissActionModel.h"
+@import EmarsysSDK;
 
 @implementation RNEmarsysInboxWrapper
 

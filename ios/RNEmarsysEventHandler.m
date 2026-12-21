@@ -4,7 +4,7 @@
 
 #import "RNEmarsysEventHandler.h"
 
-#import "Emarsys.h"
+@import EmarsysSDK;
 
 #import "RNEmarsysWrapper.h"
 
