@@ -26,7 +26,7 @@ The SDK now supports Expo through a plugin configuration in `app.json`:
   "expo": {
     "plugins": [
       [
-        "react-native-emarsys-sdk",
+        "@emartech/react-native-emarsys-sdk",
         {
           "applicationCode": <APPLICATION_CODE: STRING>,
           "merchantId": <MERCHANT_ID: STRING>,

@@ -5,7 +5,7 @@
 - Update Emarsys SDK (Android 3.12.+, iOS 3.11.+)
 - iOS: the Emarsys SDK is now integrated via Swift Package Manager instead of CocoaPods (the `EmarsysSDK` and `EmarsysNotificationService` pods are no longer used)
 - iOS: the minimum deployment target is now 17.0
-- Expo plugin: the `NotificationService` extension target is linked to the Emarsys SDK Swift package instead of a `Podfile` entry
+- Expo plugin: the `NotificationService` extension target is linked to the Emarsys SDK for iOS Swift package (`EmarsysNotificationExtensionLibrary`) instead of a `Podfile` entry. **A clean prebuild is required when upgrading an existing Expo project**
 > **Note:** The 1.x line (`react-native-emarsys-wrapper`) moved to the [`v1`](https://github.com/emartech/react-native-emarsys-sdk/tree/v1) branch. `main` now contains the New Architecture and Expo wrapper (`@emartech/react-native-emarsys-sdk`, 2.x).
 
 # 2.0.0-beta.3

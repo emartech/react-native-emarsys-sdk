@@ -96,7 +96,7 @@ The React Native wrapper for SAP Emarsys SDK automatically integrates the **Emar
     "plugins": [
       ...
       [
-        "react-native-emarsys-sdk",
+        "@emartech/react-native-emarsys-sdk",
         {
           "applicationCode": <APPLICATION_CODE: STRING>,
           "merchantId": <MERCHANT_ID: STRING>,
@@ -124,7 +124,8 @@ The React Native wrapper for SAP Emarsys SDK automatically integrates the **Emar
         "expo-build-properties",
         {
           "ios": {
-            "useFrameworks": "static"
+            "useFrameworks": "static",
+            "deploymentTarget": "17.0"
           }
         }
       ]
@@ -174,7 +175,7 @@ The React Native wrapper for SAP Emarsys SDK automatically integrates the **Emar
 6. Run prebuild to apply the changes:
 
 ```bash
-npx expo prebuild
+npx expo prebuild --clean
 ```
 
 #### Android Kotlin compatibility
@@ -806,7 +807,7 @@ The currently supported filters are:
 
 ```javascript
 const filters = [
-  Filter.exclude.isValue('field', 'value')
+  Filter.exclude.isValue('field', 'value'),
   Filter.include.inValues('field', ['value1', 'value2']),
   Filter.include.hasValue('field', 'value'),
   Filter.include.overlapsValues('field', ['value1', 'value2']),
