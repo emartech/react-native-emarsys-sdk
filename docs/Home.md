@@ -8,6 +8,7 @@
   - [Bare React Native](#bare-react-native)
     - [Setup](#setup)
       - [iOS](#ios)
+        - [Swift Package Manager compatibility](#swift-package-manager-compatibility)
         - [SDK Initialisation](#sdk-initialisation)
       - [Android](#android)
         - [Kotlin compatibility](#kotlin-compatibility)
@@ -190,6 +191,26 @@ Emarsys SDK setup should be implemented natively to ensure `setup` method is the
 > The Emarsys SDK for iOS is added to your app through Swift Package Manager by the wrapper.
 
 #### iOS
+
+##### Swift Package Manager compatibility
+
+New React Native 0.89 apps use Swift Package Manager (SPM) instead of CocoaPods for iOS dependencies. The wrapper is distributed as a CocoaPods podspec and does not support SPM autolinking yet, so building such an app fails with the following error:
+
+```
+error: "@emartech/react-native-emarsys-sdk" has mixed Swift + Objective-C/C++ sources, which Swift Package Manager cannot compile in a single target (and its Swift↔ObjC interop typically can't be split into two targets without a circular dependency).
+```
+
+Switch the app to CocoaPods:
+
+```bash
+npx react-native spm deinit
+```
+
+Then install the pods:
+
+```bash
+cd ios && bundle exec pod install
+```
 
 ##### SDK Initialisation
 
