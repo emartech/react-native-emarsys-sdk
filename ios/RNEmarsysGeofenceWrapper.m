@@ -1,8 +1,6 @@
 #import "RNEmarsysGeofenceWrapper.h"
 
-#import "Emarsys.h"
-#import "EMSGeofence.h"
-#import "EMSGeofenceTrigger.h"
+@import EmarsysSDK;
 
 @implementation RNEmarsysGeofenceWrapper
 

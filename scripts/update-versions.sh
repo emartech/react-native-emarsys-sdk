@@ -23,6 +23,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 PACKAGE_JSON_PATH="$PROJECT_ROOT/package.json"
 ANDROID_GRADLE_PATH="$PROJECT_ROOT/android/build.gradle"
 IOS_PODSPEC_PATH="$PROJECT_ROOT/RNEmarsysWrapper.podspec"
+IOS_SAMPLE_PBXPROJ_PATH="$PROJECT_ROOT/sample/ios/sample.xcodeproj/project.pbxproj"
 CHANGELOG_PATH="$PROJECT_ROOT/CHANGELOG.md"
 
 # Function to get current versions
@@ -47,7 +48,7 @@ get_current_versions() {
     
     # Get current iOS SDK version
     if [ -f "$IOS_PODSPEC_PATH" ]; then
-        CURRENT_IOS_SDK=$(grep 'EmarsysSDK' "$IOS_PODSPEC_PATH" | sed 's/.*"~> \(.*\)".*/\1/')
+        CURRENT_IOS_SDK=$(grep -oE 'minimumVersion: "[^"]*"' "$IOS_PODSPEC_PATH" | head -1 | sed 's/minimumVersion: "\(.*\)"/\1/')
         echo -e "${WHITE}   🍎 iOS SDK: ${YELLOW}$CURRENT_IOS_SDK${NC}"
     fi
     echo ""
@@ -645,16 +646,32 @@ else
     UPDATE_SUCCESS=false
 fi
 
-# Update iOS podspec
-if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
-    echo -ne "${WHITE}   📝 Updating RNEmarsysWrapper.podspec... ${NC}"
-    if sed -i.tmp "s/\"EmarsysSDK\", \"~> $CURRENT_IOS_SDK\"/\"EmarsysSDK\", \"~> $NEW_IOS_SDK\"/" "$IOS_PODSPEC_PATH" 2>/dev/null; then
-        rm "$IOS_PODSPEC_PATH.tmp"
+# Update the iOS SDK version. It is declared in two places that must stay in sync:
+#   - RNEmarsysWrapper.podspec                     (spm_dependency used by React Native apps)
+#   - sample/ios/sample.xcodeproj/project.pbxproj  (package added to the sample's NotificationService extension)
+replace_in_file() {
+    local description="$1"
+    local file="$2"
+    local expression="$3"
+
+    echo -ne "${WHITE}   📝 Updating $description... ${NC}"
+    if sed -i.tmp -e "$expression" "$file" 2>/dev/null && ! cmp -s "$file" "$file.tmp"; then
+        rm -f "$file.tmp"
         echo -e "${GREEN}✓${NC}"
     else
-        echo -e "${RED}✗${NC}"
+        # Nothing matched (or sed failed): restore the file and report it instead of silently continuing
+        [ -f "$file.tmp" ] && mv "$file.tmp" "$file"
+        echo -e "${RED}✗ (pattern not found)${NC}"
         UPDATE_SUCCESS=false
     fi
+}
+
+if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
+    current_ios_sdk_escaped=$(printf '%s\n' "$CURRENT_IOS_SDK" | sed 's/[[\.*^$()+?{|]/\\&/g')
+    replace_in_file "RNEmarsysWrapper.podspec" "$IOS_PODSPEC_PATH" \
+        "s/minimumVersion: \"$current_ios_sdk_escaped\"/minimumVersion: \"$NEW_IOS_SDK\"/"
+    replace_in_file "sample iOS Xcode project" "$IOS_SAMPLE_PBXPROJ_PATH" \
+        "s/minimumVersion = $current_ios_sdk_escaped;/minimumVersion = $NEW_IOS_SDK;/"
 fi
 
 echo ""
@@ -662,6 +679,14 @@ echo ""
 if [ "$UPDATE_SUCCESS" = true ]; then
     echo -e "${GREEN}${BOLD}🎉 Version update completed successfully!${NC}"
     echo ""
+
+    if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
+        echo -e "${YELLOW}${BOLD}⚠️  iOS SDK updated: check its minimum iOS version${NC}"
+        echo -e "${WHITE}Compare ${CYAN}platforms${WHITE} in https://github.com/emartech/ios-emarsys-sdk/blob/$LATEST_IOS/Package.swift with the iOS${NC}"
+        echo -e "${WHITE}deployment target used here. If it was raised, also update RNEmarsysWrapper.podspec,${NC}"
+        echo -e "${WHITE}README.md (Requirements), the sample app (Podfile, Xcode project) and the CHANGELOG.${NC}"
+        echo ""
+    fi
     
     # Interactive next steps
     echo -e "${CYAN}${BOLD}📝 Next Steps - Let's go through them together:${NC}"

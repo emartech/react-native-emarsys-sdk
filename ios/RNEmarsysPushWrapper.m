@@ -1,6 +1,6 @@
 #import "RNEmarsysPushWrapper.h"
 
-#import "Emarsys.h"
+@import EmarsysSDK;
 
 @implementation RNEmarsysPushWrapper
 

@@ -1,6 +1,6 @@
 #import "RNEmarsysWrapper.h"
 
-#import "Emarsys.h"
+@import EmarsysSDK;
 
 #import "StorageUtil.h"
 

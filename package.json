@@ -1,6 +1,6 @@
 {
   "name": "react-native-emarsys-wrapper",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "description": "React Native wrapper for Emarsys SDK",
   "main": "index.js",
   "types": "typescript/index.d.ts",
@@ -19,7 +19,7 @@
     "typescript": ">=3.7.2"
   },
   "peerDependencies": {
-    "react": ">=17.0.2",
-    "react-native": ">=0.67.3"
+    "react": ">=18.2.0",
+    "react-native": ">=0.75.0"
   }
 }

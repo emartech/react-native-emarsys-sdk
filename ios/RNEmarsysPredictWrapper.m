@@ -1,14 +1,36 @@
 #import "RNEmarsysPredictWrapper.h"
 
-#import "Emarsys.h"
-#import "EMSCartItem.h"
-#import "EMSProduct.h"
-#import "EMSProduct+Emarsys.h"
-#import "EMSProductBuilder.h"
-#import "EMSLogic.h"
-#import "EMSRecommendationFilter.h"
+@import EmarsysSDK;
 
 #import "LogicParser.h"
+
+@interface RNEmarsysProduct : NSObject <EMSProductProtocol>
+
+@property(nonatomic, strong) NSString *productId;
+@property(nonatomic, strong) NSString *title;
+@property(nonatomic, strong) NSURL *linkUrl;
+@property(nonatomic, strong) NSDictionary<NSString *, id> *customFields;
+@property(nonatomic, strong) NSString *feature;
+@property(nonatomic, strong) NSString *cohort;
+@property(nonatomic, strong, nullable) NSURL *imageUrl;
+@property(nonatomic, strong, nullable) NSURL *zoomImageUrl;
+@property(nonatomic, strong, nullable) NSString *categoryPath;
+@property(nonatomic, strong, nullable) NSNumber *available;
+@property(nonatomic, strong, nullable) NSString *productDescription;
+@property(nonatomic, strong, nullable) NSNumber *price;
+@property(nonatomic, strong, nullable) NSNumber *msrp;
+@property(nonatomic, strong, nullable) NSString *album;
+@property(nonatomic, strong, nullable) NSString *actor;
+@property(nonatomic, strong, nullable) NSString *artist;
+@property(nonatomic, strong, nullable) NSString *author;
+@property(nonatomic, strong, nullable) NSString *brand;
+@property(nonatomic, strong, nullable) NSNumber *year;
+
+@end
+
+@implementation RNEmarsysProduct
+
+@end
 
 @implementation RNEmarsysPredictWrapper
 
@@ -291,7 +313,7 @@ RCT_EXPORT_METHOD(recommendProductsVariantsLimitFilters:(NSString * _Nonnull)log
 
 RCT_EXPORT_METHOD(trackRecommendationClick:(NSDictionary * _Nonnull)product resolver:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
     @try {
-        EMSProduct *items = [self mapToProduct:product];
+        id<EMSProductProtocol> items = [self mapToProduct:product];
         [Emarsys.predict trackRecommendationClick:items];
         resolve([NSNumber numberWithBool:YES]);
     }
@@ -489,7 +511,7 @@ RCT_EXPORT_METHOD(trackRecommendationClick:(NSDictionary * _Nonnull)product reso
     
 }
 
-- (EMSProduct *)mapToProduct:(NSDictionary *)object {
+- (id<EMSProductProtocol>)mapToProduct:(NSDictionary *)object {
     
     NSString *productId = @"";
     NSString *title = @"";
@@ -574,28 +596,27 @@ RCT_EXPORT_METHOD(trackRecommendationClick:(NSDictionary * _Nonnull)product reso
         year = [object objectForKey:@"year"];
     }
     
-    EMSProduct *product = [EMSProduct makeWithBuilder:^(EMSProductBuilder *builder) {
-        [builder setRequiredFieldsWithProductId:productId
-                                          title:title
-                                        linkUrl:[[NSURL alloc] initWithString:linkUrl]
-                                        feature:feature
-                                         cohort:cohort];
-        [builder setCustomFields:customFields];
-        [builder setImageUrl:[[NSURL alloc] initWithString:imageUrl]];
-        [builder setZoomImageUrl:[[NSURL alloc] initWithString:zoomImageUrl]];
-        [builder setCategoryPath:categoryPath];
-        [builder setAvailable:[NSNumber numberWithBool:available]];
-        [builder setProductDescription:productDescription];
-        [builder setPrice:price];
-        [builder setMsrp:msrp];
-        [builder setAlbum:album];
-        [builder setActor:actor];
-        [builder setArtist:artist];
-        [builder setAuthor:author];
-        [builder setBrand:brand];
-        [builder setYear:year];
-    }];
-    
+    RNEmarsysProduct *product = [[RNEmarsysProduct alloc] init];
+    product.productId = productId;
+    product.title = title;
+    product.linkUrl = [[NSURL alloc] initWithString:linkUrl];
+    product.feature = feature;
+    product.cohort = cohort;
+    product.customFields = customFields;
+    product.imageUrl = [[NSURL alloc] initWithString:imageUrl];
+    product.zoomImageUrl = [[NSURL alloc] initWithString:zoomImageUrl];
+    product.categoryPath = categoryPath;
+    product.available = [NSNumber numberWithBool:available];
+    product.productDescription = productDescription;
+    product.price = price;
+    product.msrp = msrp;
+    product.album = album;
+    product.actor = actor;
+    product.artist = artist;
+    product.author = author;
+    product.brand = brand;
+    product.year = year;
+
     return product;
 }
 

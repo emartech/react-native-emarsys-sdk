@@ -1,6 +1,6 @@
 #import "RNEmarsysInAppWrapper.h"
 
-#import "Emarsys.h"
+@import EmarsysSDK;
 
 @implementation RNEmarsysInAppWrapper
 

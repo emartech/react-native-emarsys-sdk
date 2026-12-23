@@ -1,7 +1,7 @@
 #import <React/RCTViewManager.h>
 #import <React/RCTUIManager.h>
 
-#import "EMSInlineInAppView.h"
+@import EmarsysSDK;
 
 @interface RNEmarsysInlineInAppView: EMSInlineInAppView
 

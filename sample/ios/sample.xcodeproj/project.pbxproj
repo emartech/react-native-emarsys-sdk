@@ -11,8 +11,8 @@
 		567811146C94827E8182008F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		83E9B0C3AB4763A0FEB4D85C /* EmarsysNotificationExtensionLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 3D311B2234F793D80375DB49 /* EmarsysNotificationExtensionLibrary */; };
 		84BDA42F30D17505007C50B1 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BDA42E30D17505007C50B1 /* SceneDelegate.swift */; };
-		A6ADC3BAC4B12333E5E5FC90 /* Pods_EMSNotificationService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6F60FA8F2D6463864DFA0B3 /* Pods_EMSNotificationService.framework */; };
 		BB588522F5E07528F0C6FB94 /* Pods_sample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 07F99F5BD05E60427D547003 /* Pods_sample.framework */; };
 		C85075A02DAD340D00EC008F /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C85075992DAD340D00EC008F /* Foundation.ttf */; };
 		C85075A12DAD340D00EC008F /* FontAwesome6_Brands.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C85075952DAD340D00EC008F /* FontAwesome6_Brands.ttf */; };
@@ -68,12 +68,9 @@
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = sample/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		22D655B2C5E0819C1FBA9F93 /* Pods-sample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-sample.debug.xcconfig"; path = "Target Support Files/Pods-sample/Pods-sample.debug.xcconfig"; sourceTree = "<group>"; };
 		3D514E2200DA9A26F4F49EDC /* Pods-sample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-sample.release.xcconfig"; path = "Target Support Files/Pods-sample/Pods-sample.release.xcconfig"; sourceTree = "<group>"; };
-		42807F7554A1D21D19F53192 /* Pods-EMSNotificationService.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EMSNotificationService.release.xcconfig"; path = "Target Support Files/Pods-EMSNotificationService/Pods-EMSNotificationService.release.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = sample/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = sample/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		84BDA42E30D17505007C50B1 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = sample/SceneDelegate.swift; sourceTree = "<group>"; };
-		A6F60FA8F2D6463864DFA0B3 /* Pods_EMSNotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EMSNotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA9C423847BC8D4B397C9900 /* Pods-EMSNotificationService.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EMSNotificationService.debug.xcconfig"; path = "Target Support Files/Pods-EMSNotificationService/Pods-EMSNotificationService.debug.xcconfig"; sourceTree = "<group>"; };
 		C850758C2DA8F16400EC008F /* sample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = sample.entitlements; path = sample/sample.entitlements; sourceTree = "<group>"; };
 		C850758D2DAD340D00EC008F /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AntDesign.ttf; sourceTree = "<group>"; };
 		C850758E2DAD340D00EC008F /* Entypo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Entypo.ttf; sourceTree = "<group>"; };
@@ -132,7 +129,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A6ADC3BAC4B12333E5E5FC90 /* Pods_EMSNotificationService.framework in Frameworks */,
+				83E9B0C3AB4763A0FEB4D85C /* EmarsysNotificationExtensionLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -157,7 +154,6 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				A6F60FA8F2D6463864DFA0B3 /* Pods_EMSNotificationService.framework */,
 				07F99F5BD05E60427D547003 /* Pods_sample.framework */,
 			);
 			name = Frameworks;
@@ -198,8 +194,6 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				AA9C423847BC8D4B397C9900 /* Pods-EMSNotificationService.debug.xcconfig */,
-				42807F7554A1D21D19F53192 /* Pods-EMSNotificationService.release.xcconfig */,
 				22D655B2C5E0819C1FBA9F93 /* Pods-sample.debug.xcconfig */,
 				3D514E2200DA9A26F4F49EDC /* Pods-sample.release.xcconfig */,
 			);
@@ -262,7 +256,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C85C72362E6EFE1C003B37E1 /* Build configuration list for PBXNativeTarget "EMSNotificationService" */;
 			buildPhases = (
-				E2BAAA0B2235B0D1204A1C89 /* [CP] Check Pods Manifest.lock */,
 				C85C72292E6EFE1C003B37E1 /* Sources */,
 				C85C722A2E6EFE1C003B37E1 /* Frameworks */,
 				C85C722B2E6EFE1C003B37E1 /* Resources */,
@@ -275,6 +268,9 @@
 				C85C722E2E6EFE1C003B37E1 /* EMSNotificationService */,
 			);
 			name = EMSNotificationService;
+			packageProductDependencies = (
+				3D311B2234F793D80375DB49 /* EmarsysNotificationExtensionLibrary */,
+			);
 			productName = EMSNotificationService;
 			productReference = C85C722D2E6EFE1C003B37E1 /* EMSNotificationService.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -304,6 +300,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				953F2F20B88E067713E8082A /* XCRemoteSwiftPackageReference "ios-emarsys-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
@@ -427,28 +426,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-sample/Pods-sample-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E2BAAA0B2235B0D1204A1C89 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-EMSNotificationService-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -492,7 +469,7 @@
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = sample/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Emarsys RN App";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -509,7 +486,7 @@
 					"-lc++",
 				);
 				PRESERVE_DEAD_CODE_INITS_AND_TERMS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = ems.react.example.EmarsysApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.emarsysapp;
 				PRODUCT_NAME = sample;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -529,7 +506,7 @@
 				DEVELOPMENT_TEAM = 4J5FXBB97U;
 				INFOPLIST_FILE = sample/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Emarsys RN App";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -546,7 +523,7 @@
 					"-lc++",
 				);
 				PRESERVE_DEAD_CODE_INITS_AND_TERMS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = ems.react.example.EmarsysApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.emarsysapp;
 				PRODUCT_NAME = sample;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -615,7 +592,7 @@
 					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers",
 					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers/platform/ios",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -702,7 +679,7 @@
 					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers",
 					"${PODS_CONFIGURATION_BUILD_DIR}/React-runtimeexecutor/React_runtimeexecutor.framework/Headers/platform/ios",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -735,7 +712,6 @@
 		};
 		C85C72372E6EFE1C003B37E1 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AA9C423847BC8D4B397C9900 /* Pods-EMSNotificationService.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -754,7 +730,7 @@
 				INFOPLIST_FILE = EMSNotificationService/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = EMSNotificationService;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -764,7 +740,7 @@
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = ems.react.example.EmarsysApp.EMSNotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.emarsysapp.EMSNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -777,7 +753,6 @@
 		};
 		C85C72382E6EFE1C003B37E1 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 42807F7554A1D21D19F53192 /* Pods-EMSNotificationService.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -797,7 +772,7 @@
 				INFOPLIST_FILE = EMSNotificationService/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = EMSNotificationService;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -806,7 +781,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = ems.react.example.EmarsysApp.EMSNotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.emarsysapp.EMSNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -847,6 +822,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		953F2F20B88E067713E8082A /* XCRemoteSwiftPackageReference "ios-emarsys-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/emartech/ios-emarsys-sdk.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3D311B2234F793D80375DB49 /* EmarsysNotificationExtensionLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 953F2F20B88E067713E8082A /* XCRemoteSwiftPackageReference "ios-emarsys-sdk" */;
+			productName = EmarsysNotificationExtensionLibrary;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

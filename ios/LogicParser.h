@@ -2,7 +2,7 @@
 //  Copyright © 2020 Emarsys. All rights reserved.
 //
 
-#import "EMSLogic.h"
+@import EmarsysSDK;
 
 @interface LogicParser : NSObject
 
