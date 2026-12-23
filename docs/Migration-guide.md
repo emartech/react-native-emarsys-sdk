@@ -15,6 +15,17 @@ The updated SDK introduces several key improvements:
 
 ---
 
+## Replace the package
+
+Before making any other changes, uninstall the legacy wrapper and install the new package:
+
+```bash
+npm uninstall react-native-emarsys-wrapper
+npm install @emartech/react-native-emarsys-sdk
+```
+
+---
+
 ## Installation Changes
 
 ### Expo Projects (NEW)
