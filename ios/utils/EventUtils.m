@@ -1,10 +1,11 @@
+@import EmarsysSDK;
 #import "EventUtils.h"
 
 @implementation EventUtils
 
 static NSMutableArray<NSDictionary *> *eventsCache;
 
-+ (void)setEventHandler:(EMSEventHandlerBlock)eventHandler {
++ (void)setEventHandler:(RNEmarsysEventHandler)eventHandler {
   EMSEventHandlerBlock _eventHandler = eventHandler ?: ^(NSString *eventName, NSDictionary<NSString *, id> *payload) {
     if (eventsCache == nil) {
       eventsCache = [[NSMutableArray alloc] init];
@@ -24,7 +25,7 @@ static NSMutableArray<NSDictionary *> *eventsCache;
   }
 }
 
-+ (void)setSilentMessageEventHandler:(EMSEventHandlerBlock)eventHandler {
++ (void)setSilentMessageEventHandler:(RNEmarsysEventHandler)eventHandler {
   Emarsys.push.silentMessageEventHandler = eventHandler;
 }
 

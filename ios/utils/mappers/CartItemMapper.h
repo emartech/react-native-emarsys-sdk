@@ -1,4 +1,4 @@
-#import <EmarsysSDK/EMSCartItem.h>
+@import EmarsysSDK;
 #import "Mapper.h"
 
 @interface CartItemMapper : NSObject

@@ -9,7 +9,6 @@ import RNEmarsysSDK
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-  var window: UIWindow?
 
   var reactNativeDelegate: ReactNativeDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
@@ -25,14 +24,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     reactNativeDelegate = delegate
     reactNativeFactory = factory
 
-    window = UIWindow(frame: UIScreen.main.bounds)
-
-    factory.startReactNative(
-      withModuleName: "reactnativeemarsyssdkexample",
-      in: window,
-      launchOptions: launchOptions
-    )
-
     // Emarsys - SDK setup
     let config: EMSConfig = EMSConfig.make { build in
       build.setMobileEngageApplicationCode("EMS25-20071")
@@ -45,6 +36,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     RNEmarsys.setup()
 
     return true
+  }
+
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
   }
 
   func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {

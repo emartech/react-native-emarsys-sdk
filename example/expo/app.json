@@ -29,7 +29,6 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "package": "com.emarsysapp",
       "permissions": [
         "ACCESS_COARSE_LOCATION",
@@ -45,7 +44,8 @@
         "expo-build-properties",
         {
           "ios": {
-            "useFrameworks": "static"
+            "useFrameworks": "static",
+            "deploymentTarget": "17.0"
           }
         }
       ],

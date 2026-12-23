@@ -1,7 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
-#import "ArrayUtils.h"
-#import "GeofenceMapper.h"
+#import "RNEmarsysBridge.h"
 #import "WrapperUtils.h"
 
 #define NAME @"NativeEmarsysGeofence"
@@ -20,7 +18,7 @@ RCT_EXPORT_MODULE()
 
 - (void)requestAlwaysAuthorization:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.geofence requestAlwaysAuthorization];
+    [RNEmarsysBridgeGeofence requestAlwaysAuthorization];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"requestAlwaysAuthorization", [NSError errorWithException:exception]);
@@ -29,7 +27,7 @@ RCT_EXPORT_MODULE()
 
 - (void)enable:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.geofence enableWithCompletionBlock:^(NSError *error) {
+    [RNEmarsysBridgeGeofence enableWithCompletionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {
@@ -43,7 +41,7 @@ RCT_EXPORT_MODULE()
 
 - (void)disable:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.geofence disable];
+    [RNEmarsysBridgeGeofence disable];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"disable", [NSError errorWithException:exception]);
@@ -52,7 +50,7 @@ RCT_EXPORT_MODULE()
 
 - (void)isEnabled:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    BOOL isEnabled = [Emarsys.geofence isEnabled];
+    BOOL isEnabled = [RNEmarsysBridgeGeofence isEnabled];
     resolve(@(isEnabled));
   } @catch (NSException *exception) {
     reject(NAME, @"isEnabled", [NSError errorWithException:exception]);
@@ -61,7 +59,7 @@ RCT_EXPORT_MODULE()
 
 - (void)setInitialEnterTriggerEnabled:(BOOL)enabled resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    Emarsys.geofence.initialEnterTriggerEnabled = enabled;
+    [RNEmarsysBridgeGeofence setInitialEnterTriggerEnabled:enabled];
     resolve(nil);
   } @catch (NSException *exception) {
     reject(NAME, @"setInitialEnterTriggerEnabled", [NSError errorWithException:exception]);
@@ -70,7 +68,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getRegisteredGeofences:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSArray *registeredGeofences = [Emarsys.geofence.registeredGeofences map:GeofenceMapper.toDictionary];
+    NSArray *registeredGeofences = [RNEmarsysBridgeGeofence registeredGeofences];
     resolve(registeredGeofences);
   } @catch (NSException *exception) {
     reject(NAME, @"getRegisteredGeofences", [NSError errorWithException:exception]);

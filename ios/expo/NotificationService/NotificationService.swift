@@ -1,9 +1,5 @@
-#if canImport(EmarsysNotificationService)
-
-import EmarsysNotificationService
+import EmarsysSDK
 
 class NotificationService: EMSNotificationService {
 
 }
-
-#endif

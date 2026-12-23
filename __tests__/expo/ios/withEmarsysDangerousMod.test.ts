@@ -52,8 +52,6 @@ describe('withEmarsysDangerousMod', () => {
     mockFs.existsSync.mockReturnValue(false);
     mockFs.mkdirSync.mockImplementation(() => {});
     mockFs.copyFileSync.mockImplementation(() => {});
-    mockFs.readFileSync.mockReturnValue('existing podfile content');
-    mockFs.appendFileSync.mockImplementation(() => {});
   });
 
   it('should be a function', () => {
@@ -136,70 +134,12 @@ describe('withEmarsysDangerousMod', () => {
     });
   });
 
-  describe('Podfile modifications', () => {
-    const expectedPodfileTarget = `
-target 'NotificationService' do
-  use_frameworks!
-
-  pod 'EmarsysNotificationService', '~> 3.9.0'
-end
-`;
-
-    it('should read existing Podfile', () => {
+  describe('Swift Package Manager', () => {
+    it('should not modify the Podfile', () => {
       withEmarsysDangerousMod(mockConfig, mockOptions);
-      
-      expect(mockFs.readFileSync).toHaveBeenCalledWith('/test/project/ios/Podfile');
-    });
 
-    it('should append NotificationService target to Podfile when not present', () => {
-      mockFs.readFileSync.mockReturnValue('existing podfile content without target');
-      
-      withEmarsysDangerousMod(mockConfig, mockOptions);
-      
-      expect(mockFs.appendFileSync).toHaveBeenCalledWith(
-        '/test/project/ios/Podfile',
-        expectedPodfileTarget
-      );
-    });
-
-    it('should not append NotificationService target if already present', () => {
-      mockFs.readFileSync.mockReturnValue("target 'NotificationService' do\n  pod 'EmarsysNotificationService'\nend");
-      
-      withEmarsysDangerousMod(mockConfig, mockOptions);
-      
+      expect(mockFs.readFileSync).not.toHaveBeenCalled();
       expect(mockFs.appendFileSync).not.toHaveBeenCalled();
-    });
-
-    it('should detect existing target with different formatting', () => {
-      mockFs.readFileSync.mockReturnValue(`
-        some other content
-        target 'NotificationService' do
-          # existing target
-        end
-      `);
-      
-      withEmarsysDangerousMod(mockConfig, mockOptions);
-      
-      expect(mockFs.appendFileSync).not.toHaveBeenCalled();
-    });
-
-    it('should handle Podfile with other targets', () => {
-      mockFs.readFileSync.mockReturnValue(`
-        target 'MyApp' do
-          pod 'React'
-        end
-        
-        target 'MyAppTests' do
-          pod 'Testing'
-        end
-      `);
-      
-      withEmarsysDangerousMod(mockConfig, mockOptions);
-      
-      expect(mockFs.appendFileSync).toHaveBeenCalledWith(
-        '/test/project/ios/Podfile',
-        expectedPodfileTarget
-      );
     });
   });
 
@@ -237,32 +177,6 @@ end
       expect(() => withEmarsysDangerousMod(mockConfig, mockOptions)).toThrow('Cannot copy file');
     });
 
-    it('should handle fs.readFileSync errors gracefully', () => {
-      // Reset to clean state for this test
-      jest.clearAllMocks();
-      mockFs.existsSync.mockReturnValue(false);
-      mockFs.mkdirSync.mockImplementation(() => {});
-      mockFs.copyFileSync.mockImplementation(() => {});
-      mockFs.readFileSync.mockImplementation(() => {
-        throw new Error('Cannot read Podfile');
-      });
-      
-      expect(() => withEmarsysDangerousMod(mockConfig, mockOptions)).toThrow('Cannot read Podfile');
-    });
-
-    it('should handle fs.appendFileSync errors gracefully', () => {
-      // Reset to clean state for this test
-      jest.clearAllMocks();
-      mockFs.existsSync.mockReturnValue(false);
-      mockFs.mkdirSync.mockImplementation(() => {});
-      mockFs.copyFileSync.mockImplementation(() => {});
-      mockFs.readFileSync.mockReturnValue('podfile without target');
-      mockFs.appendFileSync.mockImplementation(() => {
-        throw new Error('Cannot write to Podfile');
-      });
-      
-      expect(() => withEmarsysDangerousMod(mockConfig, mockOptions)).toThrow('Cannot write to Podfile');
-    });
   });
 
   describe('config handling', () => {
@@ -283,7 +197,6 @@ end
       withEmarsysDangerousMod(differentConfig, mockOptions);
       
       expect(mockFs.existsSync).toHaveBeenCalledWith('/different/path/to/project/ios/NotificationService');
-      expect(mockFs.readFileSync).toHaveBeenCalledWith('/different/path/to/project/ios/Podfile');
     });
 
     it('should work with minimal config', () => {
@@ -322,17 +235,6 @@ end
       expect(mockFs.copyFileSync).toHaveBeenCalledWith(
         expect.stringContaining('NotificationService-Info.plist'),
         expect.stringContaining('NotificationService-Info.plist')
-      );
-    });
-
-    it('should use correct pod name in Podfile', () => {
-      mockFs.readFileSync.mockReturnValue('existing podfile');
-      
-      withEmarsysDangerousMod(mockConfig, mockOptions);
-      
-      expect(mockFs.appendFileSync).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.stringContaining("pod 'EmarsysNotificationService'")
       );
     });
   });

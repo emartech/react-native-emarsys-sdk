@@ -1,4 +1,4 @@
-#import "EventUtils.h"
+#import <Foundation/Foundation.h>
 
 @interface RNEmarsys : NSObject
 

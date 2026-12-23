@@ -23,13 +23,6 @@ const mockFs = {
 
 jest.mock('fs', () => mockFs);
 
-// Mock console.log to verify logging
-const mockConsoleLog = jest.fn();
-global.console = {
-  ...global.console,
-  log: mockConsoleLog,
-};
-
 // Type for config with modRequest
 type ConfigWithModRequest = ExpoConfig & {
   modRequest: {
@@ -107,7 +100,6 @@ describe('withGoogleServicesJson', () => {
     expect(mockFs.existsSync).toHaveBeenCalledWith('/test/project/custom/assets/path/test-google-services.json');
     expect(mockFs.mkdirSync).not.toHaveBeenCalled();
     expect(mockFs.copyFileSync).not.toHaveBeenCalled();
-    expect(mockConsoleLog).not.toHaveBeenCalled();
   });
 
   it('should throw error when google-services.json does not exist in default path', async () => {
@@ -120,7 +112,6 @@ describe('withGoogleServicesJson', () => {
     expect(mockFs.existsSync).toHaveBeenCalledWith('/test/project/assets/google-services.json');
     expect(mockFs.mkdirSync).not.toHaveBeenCalled();
     expect(mockFs.copyFileSync).not.toHaveBeenCalled();
-    expect(mockConsoleLog).not.toHaveBeenCalled();
   });
 
   it('should create destination directory recursively', async () => {

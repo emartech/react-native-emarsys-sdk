@@ -1,5 +1,5 @@
-#import <EmarsysSDK/Emarsys.h>
 #import <NativeEmarsys/NativeEmarsys.h>
+#import "RNEmarsysBridge.h"
 #import "StringUtils.h"
 #import "WrapperUtils.h"
 
@@ -19,7 +19,7 @@ RCT_EXPORT_MODULE()
 
 - (void)setPushToken:(NSString *)pushToken resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.push setPushToken:[pushToken deviceTokenData] completionBlock:^(NSError *error) {
+    [RNEmarsysBridgePush setPushToken:[pushToken deviceTokenData] completionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {
@@ -33,7 +33,7 @@ RCT_EXPORT_MODULE()
 
 - (void)clearPushToken:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    [Emarsys.push clearPushTokenWithCompletionBlock:^(NSError *error) {
+    [RNEmarsysBridgePush clearPushTokenWithCompletionBlock:^(NSError *error) {
       if (error == nil) {
         resolve(nil);
       } else {
@@ -47,7 +47,7 @@ RCT_EXPORT_MODULE()
 
 - (void)getPushToken:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
   @try {
-    NSString *pushToken = [[Emarsys.push pushToken] deviceTokenString];
+    NSString *pushToken = [[RNEmarsysBridgePush pushToken] deviceTokenString];
     resolve(pushToken);
   } @catch (NSException *exception) {
     reject(NAME, @"getPushToken", [NSError errorWithException:exception]);

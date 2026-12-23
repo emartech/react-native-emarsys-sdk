@@ -2,6 +2,9 @@
 
 This guide will help you migrate from the legacy React Native Emarsys SDK implementation to the version that supports both Expo and the React Native New Architecture.
 
+> **Note**  
+> The legacy 1.x wrapper (`react-native-emarsys-wrapper`) lives on the [`v1`](https://github.com/emartech/react-native-emarsys-sdk/tree/v1) branch. The `main` branch contains the New Architecture and Expo wrapper (`@emartech/react-native-emarsys-sdk`, 2.x).
+
 ## Overview
 
 The updated SDK introduces several key improvements:
@@ -23,7 +26,7 @@ The SDK now supports Expo through a plugin configuration in `app.json`:
   "expo": {
     "plugins": [
       [
-        "react-native-emarsys-sdk",
+        "@emartech/react-native-emarsys-sdk",
         {
           "applicationCode": <APPLICATION_CODE: STRING>,
           "merchantId": <MERCHANT_ID: STRING>,
@@ -74,7 +77,7 @@ Installation remains similar, but with updated native initialization code.
 
 ### iOS Changes
 
-#### Old Initialization (Home.md)
+#### Old Initialization (Legacy-v1-wrapper.md)
 ```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@<APPLICATION_CODE: STRING>];
@@ -89,7 +92,7 @@ RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone:
 [rnEMSEventHandler setEventHandlers];
 ```
 
-#### New Initialization (New-Architecture-and-Expo-framework.md)
+#### New Initialization (Home.md)
 ```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@<APPLICATION_CODE: STRING>];
@@ -119,7 +122,7 @@ RNEmarsys.setup()
 
 ### Android Changes
 
-#### Old Initialization (Home.md)
+#### Old Initialization (Legacy-v1-wrapper.md)
 ```java
 EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)
@@ -135,7 +138,7 @@ RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
 eventHandler.setEventHandlers();
 ```
 
-#### New Initialization (New-Architecture-and-Expo-framework.md)
+#### New Initialization (Home.md)
 ```java
 EmarsysConfig config = new EmarsysConfig.Builder()
     .application(this)

@@ -1,5 +1,4 @@
-#import <EmarsysSDK/EMSGeofence.h>
-#import <EmarsysSDK/EMSGeofenceTrigger.h>
+@import EmarsysSDK;
 #import "ArrayUtils.h"
 #import "Mapper.h"
 

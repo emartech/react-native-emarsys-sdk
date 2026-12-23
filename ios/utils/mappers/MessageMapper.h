@@ -1,7 +1,4 @@
-#import <EmarsysSDK/EMSActionModelProtocol.h>
-#import <EmarsysSDK/EMSAppEventActionModel.h>
-#import <EmarsysSDK/EMSMessage.h>
-#import <EmarsysSDK/EMSOpenExternalUrlActionModel.h>
+@import EmarsysSDK;
 #import "ArrayUtils.h"
 #import "Mapper.h"
 
