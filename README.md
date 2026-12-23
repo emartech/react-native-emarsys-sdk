@@ -1,3 +1,5 @@
+[![npm version](https://img.shields.io/npm/v/@emartech/react-native-emarsys-sdk)](https://www.npmjs.com/package/@emartech/react-native-emarsys-sdk)
+[![npm downloads](https://img.shields.io/npm/dw/@emartech/react-native-emarsys-sdk)](https://www.npmjs.com/package/@emartech/react-native-emarsys-sdk)
 [![REUSE status](https://api.reuse.software/badge/github.com/emartech/react-native-emarsys-sdk)](https://api.reuse.software/info/github.com/emartech/react-native-emarsys-sdk)
 
 # React Native wrapper for SAP Emarsys SDK
