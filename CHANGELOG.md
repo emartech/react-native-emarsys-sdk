@@ -1,3 +1,9 @@
+# 2.1.0
+
+## What's new
+
+- iOS: apps that use Swift Package Manager (React Native's SPM autolinking) are supported, the package now ships a `Package.swift`. CocoaPods apps are unchanged
+
 # 2.0.0
 
 ## What's new

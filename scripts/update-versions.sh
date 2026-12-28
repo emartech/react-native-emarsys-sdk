@@ -19,12 +19,30 @@ NC='\033[0m' # No Color
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
+# Options
+SKIP_GIT=false
+usage() {
+    echo "Usage: ./update [--skip-git]"
+    echo ""
+    echo "  --skip-git   Do not require a clean git working tree and skip the review (git diff) and"
+    echo "               commit steps. The files are updated but nothing is staged or committed."
+}
+for arg in "$@"; do
+    case "$arg" in
+        --skip-git) SKIP_GIT=true ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown option: $arg"; usage; exit 1 ;;
+    esac
+done
+
 # File paths
 PACKAGE_JSON_PATH="$PROJECT_ROOT/package.json"
 ANDROID_GRADLE_PATH="$PROJECT_ROOT/android/build.gradle"
 IOS_PODSPEC_PATH="$PROJECT_ROOT/ios/RNEmarsysSDK.podspec"
 IOS_EXPO_PLUGIN_PATH="$PROJECT_ROOT/src/expo/ios/withEmarsysXcodeProject.ts"
-IOS_EXAMPLE_PBXPROJ_PATH="$PROJECT_ROOT/example/react-native/ios/reactnativeemarsyssdkexample.xcodeproj/project.pbxproj"
+IOS_PACKAGE_SWIFT_PATH="$PROJECT_ROOT/ios/Package.swift"
+IOS_EXAMPLE_COCOAPODS_PBXPROJ_PATH="$PROJECT_ROOT/example/react-native-cocoapods/ios/reactnativeemarsyssdkexample.xcodeproj/project.pbxproj"
+IOS_EXAMPLE_SPM_PBXPROJ_PATH="$PROJECT_ROOT/example/react-native-spm/ios/reactnativeemarsyssdkexample.xcodeproj/project.pbxproj"
 CHANGELOG_PATH="$PROJECT_ROOT/CHANGELOG.md"
 
 # Function to get current versions
@@ -42,6 +60,8 @@ get_current_versions() {
         CURRENT_ANDROID_VERSION_CODE=$(grep 'versionCode' "$ANDROID_GRADLE_PATH" | sed 's/.*versionCode \(.*\)/\1/')
         CURRENT_ANDROID_VERSION_NAME=$(grep 'versionName' "$ANDROID_GRADLE_PATH" | sed 's/.*versionName "\(.*\)".*/\1/')
         CURRENT_ANDROID_SDK=$(grep 'com.emarsys:emarsys-sdk:' "$ANDROID_GRADLE_PATH" | sed 's/.*com.emarsys:emarsys-sdk:\(.*\)".*/\1/')
+        # Project version in the Expo plugin block
+        CURRENT_ANDROID_EXPO_PLUGIN_VERSION=$(grep -E "^version = '" "$ANDROID_GRADLE_PATH" | head -1 | sed "s/^version = '\(.*\)'.*/\1/")
         
         echo -e "${WHITE}   🤖 Android versionCode: ${YELLOW}$CURRENT_ANDROID_VERSION_CODE${NC}"
         echo -e "${WHITE}   🤖 Android versionName: ${YELLOW}$CURRENT_ANDROID_VERSION_NAME${NC}"
@@ -373,7 +393,12 @@ echo -e "${WHITE}This tool will guide you through updating package, Android SDK 
 echo ""
 
 # Check git status first
-check_git_status
+if [ "$SKIP_GIT" = true ]; then
+    echo -e "${YELLOW}⚠️  --skip-git: skipping the git status check and the review and commit steps${NC}"
+    echo ""
+else
+    check_git_status
+fi
 
 # Show current versions
 get_current_versions
@@ -631,6 +656,7 @@ echo -e "${WHITE}   🤖 Android SDK: ${YELLOW}$CURRENT_ANDROID_SDK${NC} → ${G
 echo -e "${WHITE}   🍎 iOS SDK:     ${YELLOW}$CURRENT_IOS_SDK${NC} → ${GREEN}$NEW_IOS_SDK${NC}"
 echo -e "${WHITE}   🤖 versionCode: ${YELLOW}$CURRENT_ANDROID_VERSION_CODE${NC} → ${GREEN}$NEW_ANDROID_VERSION_CODE${NC} ${CYAN}(derived)${NC}"
 echo -e "${WHITE}   🤖 versionName: ${YELLOW}$CURRENT_ANDROID_VERSION_NAME${NC} → ${GREEN}$NEW_ANDROID_VERSION_NAME${NC} ${CYAN}(derived)${NC}"
+echo -e "${WHITE}   🤖 Expo block:  ${YELLOW}$CURRENT_ANDROID_EXPO_PLUGIN_VERSION${NC} → ${GREEN}$NEW_PACKAGE_VERSION${NC} ${CYAN}(derived)${NC}"
 if [ "$UPDATE_CHANGELOG" = true ]; then
     echo -e "${WHITE}   📝 Changelog:   ${GREEN}Updated and manually reviewed${NC}"
 fi
@@ -677,11 +703,12 @@ fi
 
 # Update Android build.gradle
 echo -ne "${WHITE}   📝 Updating Android build.gradle... ${NC}"
-# Update versionCode, versionName, and SDK version
+# Update versionCode, versionName, the Expo block version, and SDK version
 current_android_sdk_escaped=$(printf '%s\n' "$CURRENT_ANDROID_SDK" | sed 's/[[\.*^$()+?{|]/\\&/g')
 if sed -i.tmp \
     -e "s/versionCode $CURRENT_ANDROID_VERSION_CODE/versionCode $NEW_ANDROID_VERSION_CODE/" \
     -e "s/versionName \"$CURRENT_ANDROID_VERSION_NAME\"/versionName \"$NEW_ANDROID_VERSION_NAME\"/" \
+    -e "s/^version = '$CURRENT_ANDROID_EXPO_PLUGIN_VERSION'/version = '$NEW_PACKAGE_VERSION'/" \
     -e "s/com\.emarsys:emarsys-sdk:$current_android_sdk_escaped\"/com.emarsys:emarsys-sdk:$FINAL_ANDROID_SDK_VERSION\"/" \
     -e "s/com\.emarsys:emarsys-firebase:$current_android_sdk_escaped\"/com.emarsys:emarsys-firebase:$FINAL_ANDROID_SDK_VERSION\"/" \
     "$ANDROID_GRADLE_PATH" 2>/dev/null; then
@@ -692,11 +719,13 @@ else
     UPDATE_SUCCESS=false
 fi
 
-# Update the Emarsys SDK for iOS version. It is declared in three places that must stay in sync
+# Update the Emarsys SDK for iOS version. It is declared in five places that must stay in sync
 # (scripts/check-version-consistency.sh verifies this):
-#   - ios/RNEmarsysSDK.podspec                          (spm_dependency used by React Native / Expo apps)
+#   - ios/RNEmarsysSDK.podspec                          (spm_dependency used by CocoaPods apps)
+#   - ios/Package.swift                                 (dependency used by Swift Package Manager apps)
 #   - src/expo/ios/withEmarsysXcodeProject.ts           (package added to the Expo NotificationService extension)
-#   - example/react-native/.../project.pbxproj          (package added to the example's NotificationService extension)
+#   - example/react-native-cocoapods/.../project.pbxproj (package added to the example's NotificationService extension)
+#   - example/react-native-spm/.../project.pbxproj       (package added to the example's NotificationService extension)
 replace_in_file() {
     local description="$1"
     local file="$2"
@@ -718,9 +747,13 @@ if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
     current_ios_sdk_escaped=$(printf '%s\n' "$CURRENT_IOS_SDK" | sed 's/[[\.*^$()+?{|]/\\&/g')
     replace_in_file "RNEmarsysSDK.podspec" "$IOS_PODSPEC_PATH" \
         "s/minimumVersion: '$current_ios_sdk_escaped'/minimumVersion: '$NEW_IOS_SDK'/"
+    replace_in_file "Package.swift" "$IOS_PACKAGE_SWIFT_PATH" \
+        "s/\.upToNextMinor(from: \"$current_ios_sdk_escaped\")/.upToNextMinor(from: \"$NEW_IOS_SDK\")/"
     replace_in_file "Expo plugin (withEmarsysXcodeProject.ts)" "$IOS_EXPO_PLUGIN_PATH" \
         "s/EMARSYS_SDK_MINIMUM_VERSION = '$current_ios_sdk_escaped'/EMARSYS_SDK_MINIMUM_VERSION = '$NEW_IOS_SDK'/"
-    replace_in_file "React Native example Xcode project" "$IOS_EXAMPLE_PBXPROJ_PATH" \
+    replace_in_file "React Native CocoaPods example Xcode project" "$IOS_EXAMPLE_COCOAPODS_PBXPROJ_PATH" \
+        "s/minimumVersion = $current_ios_sdk_escaped;/minimumVersion = $NEW_IOS_SDK;/"
+    replace_in_file "React Native SPM example Xcode project" "$IOS_EXAMPLE_SPM_PBXPROJ_PATH" \
         "s/minimumVersion = $current_ios_sdk_escaped;/minimumVersion = $NEW_IOS_SDK;/"
 fi
 
@@ -733,83 +766,86 @@ if [ "$UPDATE_SUCCESS" = true ]; then
     if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
         echo -e "${YELLOW}${BOLD}⚠️  iOS SDK updated: check its minimum iOS version${NC}"
         echo -e "${WHITE}Compare ${CYAN}platforms${WHITE} in https://github.com/emartech/ios-emarsys-sdk/blob/$LATEST_IOS/Package.swift with the iOS${NC}"
-        echo -e "${WHITE}deployment target used here. If it was raised, also update ios/RNEmarsysSDK.podspec,${NC}"
+        echo -e "${WHITE}deployment target used here. If it was raised, also update ios/RNEmarsysSDK.podspec, ios/Package.swift,${NC}"
         echo -e "${WHITE}README.md (Requirements), the example apps (Podfile, Xcode project, app.json) and the CHANGELOG.${NC}"
         echo ""
     fi
     
-    # Interactive next steps
-    echo -e "${CYAN}${BOLD}📝 Next Steps - Let's go through them together:${NC}"
-    echo ""
-    
-    # Step 1: Review changes
-    echo -e "${BLUE}${BOLD}📋 Step 1: Review Changes${NC}"
-    echo -e "${WHITE}Would you like to see what files were changed?${NC}"
-    read -p $'\033[1;32m? Run git diff to review changes? (Y/n): \033[0m' review_confirm
-    
-    if [[ ! "$review_confirm" =~ ^[nN]$ ]]; then
-        echo ""
-        echo -e "${CYAN}Running: git diff${NC}"
-        (cd "$PROJECT_ROOT" && git diff)
-        echo ""
-        echo -e "${WHITE}Press any key to continue...${NC}"
-        read -n 1 -s
-        echo ""
-    fi
-    
-    # Step 2: Commit changes
-    echo -e "${BLUE}${BOLD}💾 Step 2: Commit Changes${NC}"
-    echo -e "${WHITE}Ready to commit these version updates?${NC}"
-    
-    # Generate commit message
-    if [ "$UPDATE_CHANGELOG" = true ]; then
-        COMMIT_MSG="chore: release version $NEW_PACKAGE_VERSION"
+    if [ "$SKIP_GIT" = true ]; then
+        echo -e "${YELLOW}📝 Changes are applied but not staged or committed (--skip-git).${NC}"
     else
-        COMMIT_MSG="chore: update versions"
-    fi
-    
-    if [ "$CURRENT_ANDROID_SDK" != "$FINAL_ANDROID_SDK_VERSION" ]; then
-        COMMIT_MSG="$COMMIT_MSG
-
-- Android SDK: $CURRENT_ANDROID_SDK → $FINAL_ANDROID_SDK_VERSION"
-    fi
-    if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
-        COMMIT_MSG="$COMMIT_MSG
-
-- iOS SDK: $CURRENT_IOS_SDK → $NEW_IOS_SDK"
-    fi
-    if [ "$CURRENT_PACKAGE" != "$NEW_PACKAGE_VERSION" ]; then
-        COMMIT_MSG="$COMMIT_MSG
-
-- Package: $CURRENT_PACKAGE → $NEW_PACKAGE_VERSION"
-    fi
-    
-    echo -e "${WHITE}Commit message will be:${NC}"
-    echo -e "${CYAN}\"$COMMIT_MSG\"${NC}"
-    echo ""
-    
-    read -p $'\033[1;32m? Commit these changes? (y/N): \033[0m' commit_confirm
-    
-    if [[ "$commit_confirm" =~ ^[yY]$ ]]; then
+        # Interactive next steps
+        echo -e "${CYAN}${BOLD}📝 Next Steps - Let's go through them together:${NC}"
         echo ""
-        echo -e "${CYAN}Running: git add .${NC}"
-        (cd "$PROJECT_ROOT" && git add .)
+    
+        # Step 1: Review changes
+        echo -e "${BLUE}${BOLD}📋 Step 1: Review Changes${NC}"
+        echo -e "${WHITE}Would you like to see what files were changed?${NC}"
+        read -p $'\033[1;32m? Run git diff to review changes? (Y/n): \033[0m' review_confirm
+    
+        if [[ ! "$review_confirm" =~ ^[nN]$ ]]; then
+            echo ""
+            echo -e "${CYAN}Running: git diff${NC}"
+            (cd "$PROJECT_ROOT" && git diff)
+            echo ""
+            echo -e "${WHITE}Press any key to continue...${NC}"
+            read -n 1 -s
+            echo ""
+        fi
+    
+        # Step 2: Commit changes
+        echo -e "${BLUE}${BOLD}💾 Step 2: Commit Changes${NC}"
+        echo -e "${WHITE}Ready to commit these version updates?${NC}"
+    
+        # Generate commit message
+        if [ "$UPDATE_CHANGELOG" = true ]; then
+            COMMIT_MSG="chore: release version $NEW_PACKAGE_VERSION"
+        else
+            COMMIT_MSG="chore: update versions"
+        fi
+    
+        if [ "$CURRENT_ANDROID_SDK" != "$FINAL_ANDROID_SDK_VERSION" ]; then
+            COMMIT_MSG="$COMMIT_MSG
+
+    - Android SDK: $CURRENT_ANDROID_SDK → $FINAL_ANDROID_SDK_VERSION"
+        fi
+        if [ "$CURRENT_IOS_SDK" != "$NEW_IOS_SDK" ]; then
+            COMMIT_MSG="$COMMIT_MSG
+
+    - iOS SDK: $CURRENT_IOS_SDK → $NEW_IOS_SDK"
+        fi
+        if [ "$CURRENT_PACKAGE" != "$NEW_PACKAGE_VERSION" ]; then
+            COMMIT_MSG="$COMMIT_MSG
+
+    - Package: $CURRENT_PACKAGE → $NEW_PACKAGE_VERSION"
+        fi
+    
+        echo -e "${WHITE}Commit message will be:${NC}"
+        echo -e "${CYAN}\"$COMMIT_MSG\"${NC}"
+        echo ""
+    
+        read -p $'\033[1;32m? Commit these changes? (y/N): \033[0m' commit_confirm
+    
+        if [[ "$commit_confirm" =~ ^[yY]$ ]]; then
+            echo ""
+            echo -e "${CYAN}Running: git add .${NC}"
+            (cd "$PROJECT_ROOT" && git add .)
         
-        echo -e "${CYAN}Running: git commit -m \"$COMMIT_MSG\"${NC}"
-        (cd "$PROJECT_ROOT" && git commit -m "$COMMIT_MSG")
+            echo -e "${CYAN}Running: git commit -m \"$COMMIT_MSG\"${NC}"
+            (cd "$PROJECT_ROOT" && git commit -m "$COMMIT_MSG")
         
-        echo ""
-        echo -e "${GREEN}${BOLD}✅ Changes committed successfully!${NC}"
-        echo ""
-        echo -e "${CYAN}💡 Don't forget to push your changes:${NC}"
-        echo -e "${WHITE}   git push${NC}"
-    else
-        echo -e "${YELLOW}📝 Changes are ready but not committed.${NC}"
-        echo -e "${WHITE}When you're ready, run:${NC}"
-        echo -e "${CYAN}   git add .${NC}"
-        echo -e "${CYAN}   git commit -m \"$COMMIT_MSG\"${NC}"
+            echo ""
+            echo -e "${GREEN}${BOLD}✅ Changes committed successfully!${NC}"
+            echo ""
+            echo -e "${CYAN}💡 Don't forget to push your changes:${NC}"
+            echo -e "${WHITE}   git push${NC}"
+        else
+            echo -e "${YELLOW}📝 Changes are ready but not committed.${NC}"
+            echo -e "${WHITE}When you're ready, run:${NC}"
+            echo -e "${CYAN}   git add .${NC}"
+            echo -e "${CYAN}   git commit -m \"$COMMIT_MSG\"${NC}"
+        fi
     fi
-    
 else
     echo -e "${RED}${BOLD}❌ Some updates failed. Please check the errors above.${NC}"
     exit 1

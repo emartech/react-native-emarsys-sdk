@@ -31,6 +31,6 @@ Pod::Spec.new do |s|
     products: ['EmarsysSDKLibrary']
   )
 
-  s.source_files = '**/*.{h,m,mm,swift,hpp,cpp}'
+  s.source_files = '*/**/*.{h,m,mm,swift,hpp,cpp}'
   s.exclude_files = '{test,expo/NotificationService}/**/*'
 end
